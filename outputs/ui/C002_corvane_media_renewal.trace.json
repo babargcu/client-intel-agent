@@ -1,0 +1,697 @@
+{
+  "request": {
+    "client": "Corvane Media",
+    "trigger": "renewal",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Corvane Media",
+    "matches": [
+      {
+        "client_id": "C002",
+        "client_name": "Corvane Media",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "renewal",
+    "question": "The contract is coming up for renewal. What is the position and what should I propose?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_opportunities",
+      "get_meeting_notes",
+      "get_whitespace",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Contract and renewal position",
+      "Usage trends",
+      "Support health",
+      "Relationship context",
+      "Growth options"
+    ],
+    "emphasis": "Lead with renewal dates, notice deadline, auto-renew mechanics and the ARR on the table. Use usage and utilisation to justify the proposal (more volume, right-sizing). Flag risks that could derail the renewal.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 31,
+    "passed_first_pass": 26,
+    "repaired": 2,
+    "repair_rounds": 1,
+    "removed": 3,
+    "flagged": 0,
+    "removed_claims": [
+      {
+        "path": "sections[2].claims[2]",
+        "text": "One priority-1 ticket (T-0247) for a partial outage was closed in August 2026.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": false,
+        "problems": [
+          "unsupported number 2026"
+        ]
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "In a March 2026 check-in they highlighted streaming success, growing audience, and expressed concern about overage bills, wanting predictable costs.",
+        "citations": [
+          "note:N-004"
+        ],
+        "ok": false,
+        "problems": [
+          "unsupported number 2026"
+        ]
+      },
+      {
+        "path": "sections[3].claims[3]",
+        "text": "A previous cross-sell proposal for Fan Insights was lost due to lack of budget in 2025.",
+        "citations": [
+          "calc:opportunities#5"
+        ],
+        "ok": false,
+        "problems": [
+          "unsupported number 2025"
+        ]
+      }
+    ],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Corvane Media's current contract runs to 2027-05-31, with a notice deadline of 2027-03-02 and ARR of three hundred fifty-one thousand euros.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "The contract does not auto-renew and will end on 2027-05-31 unless a renewal is signed.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "Notice period is ninety days; the deadline to give notice is 2027-03-02 (121 days away).",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "Annual Recurring Revenue (ARR) for the current contract is three hundred fifty-one thousand euros.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[3]",
+        "text": "The current contract includes LIVE_DATA (annual fee one hundred fifty-six thousand euros), STREAM (one hundred forty-three thousand euros) and STATS_ARCHIVE (fifty-two thousand euros).",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[4]",
+        "text": "At the last renewal the ARR increased by thirteen thousand five hundred euros (four percent).",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "LIVE_DATA usage averages 5,372 API calls (thousands) per month with 82.6 % utilisation of the included 6,500 units.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "STATS_ARCHIVE usage averages 227 k queries per month with 87.3 % utilisation of the included 260 k units.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "STREAM usage averages 1,035.3 streamed hours per month, at 132.7 % utilisation, resulting in ten months over the included allowance in the past year.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "Estimated streaming overage cost for the last twelve months is ninety-eight thousand five hundred sixty euros.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[4]",
+        "text": "STREAM usage is growing (25.2 % vs same months last year, 28.6 % vs previous window).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "Six support tickets were opened in the last 180 days, 14.3 % fewer than the previous period.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Average CSAT score in the window is 4.7 out of 5.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "Ticket distribution: P1 = 1, P3 = 1, P4 = 4.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[3]",
+        "text": "Support categories include Integration (2), Outage (1), Access (1), Feature request (1) and Latency (1).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "Corvane Media is a Strategic tier customer, owned by Jonas Weber, and has been a customer since 2022-06-01 (4.4 years).",
+        "citations": [
+          "calc:client_profile#1"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "In a product planning session on 2026-08-26, Corvane announced a second-screen companion app launch planned for spring 2027 and asked about embeddable live match visualisations.",
+        "citations": [
+          "note:N-005"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "Risk assessment scores the account as low risk, with only a budget-related note flagged.",
+        "citations": [
+          "calc:risk#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "Match Visualisation Widgets (product WIDGETS) are a strong-fit opportunity with a list price of thirty thousand euros and 80 % peer adoption among broadcasters.",
+        "citations": [
+          "calc:whitespace#7"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "Widgets relate to all three held products (LIVE_DATA, STATS_ARCHIVE, STREAM) and were mentioned in the recent product planning note.",
+        "citations": [
+          "calc:whitespace#7"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[2]",
+        "text": "Fan Engagement Analytics (FAN_INSIGHTS) also shows strong fit but the last opportunity (O-0002) was closed lost for budget reasons.",
+        "citations": [
+          "calc:whitespace#7"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[3]",
+        "text": "No open non-renewal pipeline currently exists for Corvane.",
+        "citations": [
+          "calc:opportunities#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Do they prefer a higher fixed streaming allowance to avoid overage, or a usage-based pricing model?",
+        "citations": [
+          "calc:usage_trend#3",
+          "note:N-004"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "Is there budget available for the Match Visualisation Widgets before the spring 2027 launch?",
+        "citations": [
+          "calc:whitespace#7",
+          "note:N-005"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[2]",
+        "text": "Should we propose a renewal before the notice deadline of 2027-03-02 to lock in pricing?",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Prepare a renewal proposal that includes a larger streaming allowance or fixed-price streaming option and send to Corvane before the contract end date.",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Deliver detailed information on the Match Visualisation Widgets, including pricing and integration guide.",
+        "citations": [
+          "calc:whitespace#7",
+          "note:N-005"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Schedule a renewal call with Jonas Weber to confirm decision before the notice deadline (2027-03-02).",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:client_profile#1"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_opportunities",
+        "get_meeting_notes",
+        "get_whitespace",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.062,
+      "source_rows": 5
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.359,
+      "source_rows": 36
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.052,
+      "source_rows": 13
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#5",
+      "seconds": 0.085,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#6",
+      "seconds": 0.003,
+      "source_rows": 2
+    },
+    {
+      "kind": "tool",
+      "step": "get_whitespace",
+      "call_id": "whitespace#7",
+      "seconds": 0.377,
+      "source_rows": 10
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#8",
+      "seconds": 0.406,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#9",
+      "seconds": 0.386,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#10",
+      "seconds": 0.339,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 3.16,
+      "input_tokens": 3386,
+      "output_tokens": 2005,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 3.17
+    },
+    {
+      "kind": "llm",
+      "step": "repair",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 4.34,
+      "input_tokens": 2936,
+      "output_tokens": 732,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 31,
+      "passed_first_pass": 26,
+      "repaired": 2,
+      "repair_rounds": 1,
+      "removed": 3,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 9.32
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "input_tokens": 6322,
+    "output_tokens": 2737,
+    "cost_usd": 0.0,
+    "tool_calls": 9,
+    "seconds": 19.99
+  },
+  "draft": {
+    "headline": {
+      "text": "Corvane Media's current contract runs to 2027-05-31, with a notice deadline of 2027-03-02 and ARR of three hundred fifty-one thousand euros.",
+      "citations": [
+        "calc:contract_status#2"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "The contract does not auto-renew and will end on 2027-05-31 unless a renewal is signed.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "Notice period is ninety days; the deadline to give notice is 2027-03-02 (121 days away).",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "Annual Recurring Revenue (ARR) for the current contract is three hundred fifty-one thousand euros.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "The current contract includes LIVE_DATA (annual fee one hundred fifty-six thousand euros), STREAM (one hundred forty-three thousand euros) and STATS_ARCHIVE (fifty-two thousand euros).",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "At the last renewal the ARR increased by thirteen thousand five hundred euros (four percent).",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage averages 5,372 API calls (thousands) per month with 82.6 % utilisation of the included 6,500 units.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STATS_ARCHIVE usage averages 227 k queries per month with 87.3 % utilisation of the included 260 k units.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STREAM usage averages 1,035.3 streamed hours per month, at 132.7 % utilisation, resulting in ten months over the included allowance in the past year.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "Estimated streaming overage cost for the last twelve months is ninety-eight thousand five hundred sixty euros.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STREAM usage is growing (25.2 % vs same months last year, 28.6 % vs previous window).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "Six support tickets were opened in the last 180 days, 14.3 % fewer than the previous period.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Average CSAT score in the window is 4.7 out of 5.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Ticket distribution: P1 = 1, P3 = 1, P4 = 4.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Support categories include Integration (2), Outage (1), Access (1), Feature request (1) and Latency (1).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "Corvane Media is a Strategic tier customer, owned by Jonas Weber, and has been a customer since 2022-06-01 (4.4 years).",
+            "citations": [
+              "calc:client_profile#1"
+            ]
+          },
+          {
+            "text": "In a product planning session on 2026-08-26, Corvane announced a second-screen companion app launch planned for spring 2027 and asked about embeddable live match visualisations.",
+            "citations": [
+              "note:N-005"
+            ]
+          },
+          {
+            "text": "Risk assessment scores the account as low risk, with only a budget-related note flagged.",
+            "citations": [
+              "calc:risk#9"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Growth options",
+        "claims": [
+          {
+            "text": "Match Visualisation Widgets (product WIDGETS) are a strong-fit opportunity with a list price of thirty thousand euros and 80 % peer adoption among broadcasters.",
+            "citations": [
+              "calc:whitespace#7"
+            ]
+          },
+          {
+            "text": "Widgets relate to all three held products (LIVE_DATA, STATS_ARCHIVE, STREAM) and were mentioned in the recent product planning note.",
+            "citations": [
+              "calc:whitespace#7"
+            ]
+          },
+          {
+            "text": "Fan Engagement Analytics (FAN_INSIGHTS) also shows strong fit but the last opportunity (O-0002) was closed lost for budget reasons.",
+            "citations": [
+              "calc:whitespace#7"
+            ]
+          },
+          {
+            "text": "No open non-renewal pipeline currently exists for Corvane.",
+            "citations": [
+              "calc:opportunities#5"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Do they prefer a higher fixed streaming allowance to avoid overage, or a usage-based pricing model?",
+        "citations": [
+          "calc:usage_trend#3",
+          "note:N-004"
+        ]
+      },
+      {
+        "text": "Is there budget available for the Match Visualisation Widgets before the spring 2027 launch?",
+        "citations": [
+          "calc:whitespace#7",
+          "note:N-005"
+        ]
+      },
+      {
+        "text": "Should we propose a renewal before the notice deadline of 2027-03-02 to lock in pricing?",
+        "citations": [
+          "calc:contract_status#2"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Prepare a renewal proposal that includes a larger streaming allowance or fixed-price streaming option and send to Corvane before the contract end date.",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:usage_trend#3"
+        ]
+      },
+      {
+        "text": "Deliver detailed information on the Match Visualisation Widgets, including pricing and integration guide.",
+        "citations": [
+          "calc:whitespace#7",
+          "note:N-005"
+        ]
+      },
+      {
+        "text": "Schedule a renewal call with Jonas Weber to confirm decision before the notice deadline (2027-03-02).",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:client_profile#1"
+        ]
+      }
+    ]
+  }
+}

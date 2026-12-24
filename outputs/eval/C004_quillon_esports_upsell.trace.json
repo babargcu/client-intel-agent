@@ -1,0 +1,344 @@
+{
+  "request": {
+    "client": "C004",
+    "trigger": "upsell",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "C004",
+    "matches": [
+      {
+        "client_id": "C004",
+        "client_name": "Quillon Esports",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "upsell",
+    "question": "Where can we grow this account (more volume or new products)?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_whitespace",
+      "get_opportunities",
+      "get_meeting_notes",
+      "get_support_summary",
+      "assess_growth",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Growth options",
+      "Usage trends",
+      "Open opportunities",
+      "Relationship context",
+      "Support health"
+    ],
+    "emphasis": "Lead with the best-evidenced growth options: products near or over included volume (more volume) and white-space products with peer adoption or stated interest (new products). Mention blockers (lost opportunities, missing prerequisites, open support issues).",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "template",
+  "verification": {
+    "claims_checked": 9,
+    "passed_first_pass": 9,
+    "repaired": 0,
+    "repair_rounds": 0,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Quillon Esports: medium growth potential (score 4). Best leads: WIDGETS (2 of 2 Fantasy & Gaming peers hold it); STATS_ARCHIVE (2 of 2 Fantasy & Gaming peers hold it).",
+        "citations": [
+          "calc:growth#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "Match Visualisation Widgets (WIDGETS, strong fit, list price from EUR 30,000): 2 of 2 Fantasy & Gaming peers hold it; often bought with LIVE_DATA.",
+        "citations": [
+          "calc:whitespace#4",
+          "product:WIDGETS"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "Historical Stats Archive (STATS_ARCHIVE, strong fit, list price from EUR 20,000): 2 of 2 Fantasy & Gaming peers hold it.",
+        "citations": [
+          "calc:whitespace#4",
+          "product:STATS_ARCHIVE"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "LIVE_DATA: unknown; not enough history for a year-on-year comparison.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "O-0004: new_business LIVE_DATA Closed Won (2026-08-20): Signed.",
+        "citations": [
+          "calc:opportunities#5",
+          "opp:O-0004"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "There are no meeting notes for this client, so relationship context is unknown.",
+        "citations": [
+          "calc:meeting_notes#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "0 tickets in the last 180 days vs 0 in the previous 180; 0 were P1/P2 (previously 0).",
+        "citations": [
+          "calc:support_summary#7"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "No CSAT responses in the window, so satisfaction is unknown.",
+        "citations": [
+          "calc:support_summary#7"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Prepare a Match Visualisation Widgets proposal (2 of 2 Fantasy & Gaming peers hold it).",
+        "citations": [
+          "calc:whitespace#4"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_whitespace",
+        "get_opportunities",
+        "get_meeting_notes",
+        "get_support_summary",
+        "assess_growth",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.0,
+      "source_rows": 2
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.085,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "get_whitespace",
+      "call_id": "whitespace#4",
+      "seconds": 0.062,
+      "source_rows": 8
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#5",
+      "seconds": 0.0,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#6",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#7",
+      "seconds": 0.016,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "assess_growth",
+      "call_id": "growth#8",
+      "seconds": 0.085,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#9",
+      "seconds": 0.053,
+      "source_rows": 0
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "template",
+      "seconds": 0.0
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 9,
+      "passed_first_pass": 9,
+      "repaired": 0,
+      "repair_rounds": 0,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 0.18
+    }
+  ],
+  "totals": {
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "tool_calls": 8,
+    "seconds": 0.18
+  },
+  "draft": {
+    "headline": {
+      "text": "Quillon Esports: medium growth potential (score 4). Best leads: WIDGETS (2 of 2 Fantasy & Gaming peers hold it); STATS_ARCHIVE (2 of 2 Fantasy & Gaming peers hold it).",
+      "citations": [
+        "calc:growth#8"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Growth options",
+        "claims": [
+          {
+            "text": "Match Visualisation Widgets (WIDGETS, strong fit, list price from EUR 30,000): 2 of 2 Fantasy & Gaming peers hold it; often bought with LIVE_DATA.",
+            "citations": [
+              "calc:whitespace#4",
+              "product:WIDGETS"
+            ]
+          },
+          {
+            "text": "Historical Stats Archive (STATS_ARCHIVE, strong fit, list price from EUR 20,000): 2 of 2 Fantasy & Gaming peers hold it.",
+            "citations": [
+              "calc:whitespace#4",
+              "product:STATS_ARCHIVE"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA: unknown; not enough history for a year-on-year comparison.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Open opportunities",
+        "claims": [
+          {
+            "text": "O-0004: new_business LIVE_DATA Closed Won (2026-08-20): Signed.",
+            "citations": [
+              "calc:opportunities#5",
+              "opp:O-0004"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "There are no meeting notes for this client, so relationship context is unknown.",
+            "citations": [
+              "calc:meeting_notes#6"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "0 tickets in the last 180 days vs 0 in the previous 180; 0 were P1/P2 (previously 0).",
+            "citations": [
+              "calc:support_summary#7"
+            ]
+          },
+          {
+            "text": "No CSAT responses in the window, so satisfaction is unknown.",
+            "citations": [
+              "calc:support_summary#7"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [],
+    "next_steps": [
+      {
+        "text": "Prepare a Match Visualisation Widgets proposal (2 of 2 Fantasy & Gaming peers hold it).",
+        "citations": [
+          "calc:whitespace#4"
+        ]
+      }
+    ]
+  }
+}

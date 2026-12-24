@@ -1,0 +1,479 @@
+{
+  "request": {
+    "client": "Brightfold Play",
+    "trigger": "qbr",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Brightfold Play",
+    "matches": [
+      {
+        "client_id": "C023",
+        "client_name": "Brightfold Play",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "qbr",
+    "question": "Prepare a quarterly business review: what happened last quarter and what is next?",
+    "tools": [
+      "get_client_profile",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_opportunities",
+      "get_meeting_notes",
+      "get_contract_status",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Usage trends",
+      "Support health",
+      "Open opportunities",
+      "Contract and renewal position"
+    ],
+    "emphasis": "Summarise the last quarter versus the one before and the same quarter last year, service quality, and agreed next steps.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 19,
+    "passed_first_pass": 19,
+    "repaired": 0,
+    "repair_rounds": 0,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Brightfold Play had stable to growing usage last quarter, zero support tickets, and an upcoming renewal opportunity at a slightly higher ARR.",
+        "citations": [
+          "calc:usage_trend#2",
+          "calc:support_summary#3",
+          "calc:contract_status#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "LIVE_DATA usage averaged 3,622.7 API calls (thousands) per month, 90.6% of included capacity, and grew 13.6% versus the same months last year.",
+        "citations": [
+          "calc:usage_trend#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "ODDS_PRE usage averaged 362.0 markets priced (thousands) per month, 56.6% of included capacity, and was down 3.0% versus last year.",
+        "citations": [
+          "calc:usage_trend#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "STATS_ARCHIVE usage averaged 165.3 queries (thousands) per month, 103.3% of included capacity, and grew 14.5% versus last year, generating an estimated overage cost of 2,850 EUR over the past 12 months.",
+        "citations": [
+          "calc:usage_trend#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[3]",
+        "text": "WIDGETS usage averaged 27.6 widget impressions (millions) per month, 86.1% of included capacity, and increased 6.7% versus last year.",
+        "citations": [
+          "calc:usage_trend#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "No support tickets were logged in the last 180 days, down from three tickets in the prior 180-day window (-100% change).",
+        "citations": [
+          "calc:support_summary#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "There were no P1 or P2 tickets in the current window, compared with two in the previous window.",
+        "citations": [
+          "calc:support_summary#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "Customer satisfaction (CSAT) was not collected this window; the prior window average was 4.0 from one response.",
+        "citations": [
+          "calc:support_summary#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "One renewal opportunity (O-0017) is open, valued at 258,000 EUR ARR, in Qualification stage, with next step listed as \u201cEarly renewal conversation\u201d.",
+        "citations": [
+          "calc:opportunities#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "The renewal proposes a 4.0% increase (+10,000 EUR) over the current contract ARR.",
+        "citations": [
+          "calc:contract_status#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "Current contract K-0040 runs from 2024-11-01 to 2027-10-31, with ARR 248,000 EUR and auto-renewal unless notice is given by 2027-09-01.",
+        "citations": [
+          "calc:contract_status#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "Days to contract end: 364; days to notice deadline: 304.",
+        "citations": [
+          "calc:contract_status#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "All four products are covered under the contract with included monthly units as follows: LIVE_DATA 4,000 API calls, ODDS_PRE 640 markets, STATS_ARCHIVE 160 queries, WIDGETS 32 million impressions.",
+        "citations": [
+          "calc:contract_status#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "The support summary shows no CSAT data for the current period; should we probe the client\u2019s satisfaction level?",
+        "citations": [
+          "calc:support_summary#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "STATS_ARCHIVE has over-usage resulting in an estimated overage cost of 2,850 EUR; does the client anticipate needing more capacity?",
+        "citations": [
+          "calc:usage_trend#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Schedule a renewal discussion with the client before 2027-09-01 to confirm notice and review the proposed 4.0% ARR increase.",
+        "citations": [
+          "calc:contract_status#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Review the STATS_ARCHIVE usage details with the client and explore increasing the included query limit to avoid overage.",
+        "citations": [
+          "calc:usage_trend#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Capture a post-QBR meeting note to add relationship context and address the data-quality flag about missing notes.",
+        "citations": [
+          "calc:data_quality#7"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[3]",
+        "text": "Confirm the client\u2019s satisfaction level and any pending support concerns despite the zero ticket count.",
+        "citations": [
+          "calc:support_summary#3"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_opportunities",
+        "get_meeting_notes",
+        "get_contract_status",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#2",
+      "seconds": 0.084,
+      "source_rows": 43
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#3",
+      "seconds": 0.031,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#4",
+      "seconds": 0.016,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#5",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#6",
+      "seconds": 0.004,
+      "source_rows": 6
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#7",
+      "seconds": 0.048,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 2.35,
+      "input_tokens": 2478,
+      "output_tokens": 1412,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 2.35
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 19,
+      "passed_first_pass": 19,
+      "repaired": 0,
+      "repair_rounds": 0,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 2.55
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "input_tokens": 2478,
+    "output_tokens": 1412,
+    "cost_usd": 0.0,
+    "tool_calls": 6,
+    "seconds": 7.25
+  },
+  "draft": {
+    "headline": {
+      "text": "Brightfold Play had stable to growing usage last quarter, zero support tickets, and an upcoming renewal opportunity at a slightly higher ARR.",
+      "citations": [
+        "calc:usage_trend#2",
+        "calc:support_summary#3",
+        "calc:contract_status#6"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage averaged 3,622.7 API calls (thousands) per month, 90.6% of included capacity, and grew 13.6% versus the same months last year.",
+            "citations": [
+              "calc:usage_trend#2"
+            ]
+          },
+          {
+            "text": "ODDS_PRE usage averaged 362.0 markets priced (thousands) per month, 56.6% of included capacity, and was down 3.0% versus last year.",
+            "citations": [
+              "calc:usage_trend#2"
+            ]
+          },
+          {
+            "text": "STATS_ARCHIVE usage averaged 165.3 queries (thousands) per month, 103.3% of included capacity, and grew 14.5% versus last year, generating an estimated overage cost of 2,850 EUR over the past 12 months.",
+            "citations": [
+              "calc:usage_trend#2"
+            ]
+          },
+          {
+            "text": "WIDGETS usage averaged 27.6 widget impressions (millions) per month, 86.1% of included capacity, and increased 6.7% versus last year.",
+            "citations": [
+              "calc:usage_trend#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "No support tickets were logged in the last 180 days, down from three tickets in the prior 180-day window (-100% change).",
+            "citations": [
+              "calc:support_summary#3"
+            ]
+          },
+          {
+            "text": "There were no P1 or P2 tickets in the current window, compared with two in the previous window.",
+            "citations": [
+              "calc:support_summary#3"
+            ]
+          },
+          {
+            "text": "Customer satisfaction (CSAT) was not collected this window; the prior window average was 4.0 from one response.",
+            "citations": [
+              "calc:support_summary#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Open opportunities",
+        "claims": [
+          {
+            "text": "One renewal opportunity (O-0017) is open, valued at 258,000 EUR ARR, in Qualification stage, with next step listed as \u201cEarly renewal conversation\u201d.",
+            "citations": [
+              "calc:opportunities#4"
+            ]
+          },
+          {
+            "text": "The renewal proposes a 4.0% increase (+10,000 EUR) over the current contract ARR.",
+            "citations": [
+              "calc:contract_status#6"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Current contract K-0040 runs from 2024-11-01 to 2027-10-31, with ARR 248,000 EUR and auto-renewal unless notice is given by 2027-09-01.",
+            "citations": [
+              "calc:contract_status#6"
+            ]
+          },
+          {
+            "text": "Days to contract end: 364; days to notice deadline: 304.",
+            "citations": [
+              "calc:contract_status#6"
+            ]
+          },
+          {
+            "text": "All four products are covered under the contract with included monthly units as follows: LIVE_DATA 4,000 API calls, ODDS_PRE 640 markets, STATS_ARCHIVE 160 queries, WIDGETS 32 million impressions.",
+            "citations": [
+              "calc:contract_status#6"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "The support summary shows no CSAT data for the current period; should we probe the client\u2019s satisfaction level?",
+        "citations": [
+          "calc:support_summary#3"
+        ]
+      },
+      {
+        "text": "STATS_ARCHIVE has over-usage resulting in an estimated overage cost of 2,850 EUR; does the client anticipate needing more capacity?",
+        "citations": [
+          "calc:usage_trend#2"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Schedule a renewal discussion with the client before 2027-09-01 to confirm notice and review the proposed 4.0% ARR increase.",
+        "citations": [
+          "calc:contract_status#6"
+        ]
+      },
+      {
+        "text": "Review the STATS_ARCHIVE usage details with the client and explore increasing the included query limit to avoid overage.",
+        "citations": [
+          "calc:usage_trend#2"
+        ]
+      },
+      {
+        "text": "Capture a post-QBR meeting note to add relationship context and address the data-quality flag about missing notes.",
+        "citations": [
+          "calc:data_quality#7"
+        ]
+      },
+      {
+        "text": "Confirm the client\u2019s satisfaction level and any pending support concerns despite the zero ticket count.",
+        "citations": [
+          "calc:support_summary#3"
+        ]
+      }
+    ]
+  }
+}

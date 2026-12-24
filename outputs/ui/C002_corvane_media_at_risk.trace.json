@@ -1,0 +1,547 @@
+{
+  "request": {
+    "client": "Corvane Media",
+    "trigger": "at_risk",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Corvane Media",
+    "matches": [
+      {
+        "client_id": "C002",
+        "client_name": "Corvane Media",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "at_risk",
+    "question": "Is this account at risk, why, and what should I do?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_meeting_notes",
+      "get_opportunities",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Risk signals",
+      "Usage trends",
+      "Support health",
+      "Contract and renewal position",
+      "Relationship context"
+    ],
+    "emphasis": "Lead with a plain risk verdict and the strongest evidence for it: declining usage vs last year, support escalations, competitive or budget signals in notes, renewal deadlines, proposed ARR cuts. Also say what is NOT a risk, so the rep can calibrate.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 21,
+    "passed_first_pass": 19,
+    "repaired": 2,
+    "repair_rounds": 1,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Corvane Media is currently at low risk of churn.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "The risk assessment tool assigns a risk score of 2, which maps to a low risk level.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "The only risk signal identified is budget language in a recent meeting note.",
+        "citations": [
+          "calc:risk#8",
+          "note:N-005"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "No high-severity data-quality issues were found, giving the dataset high confidence.",
+        "citations": [
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "Live data usage is stable with a 2.8 % increase versus the same months last year and 82.6 % of the included units used.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "Stats archive usage is stable with a 6.2 % increase versus last year and 87.3 % utilisation.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "Streaming usage is growing, up 25.2 % versus last year and currently at 132.7 % of the included units, resulting in 10 months of over-usage in the past 12 months and an estimated overage cost of \u20ac98560.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "In the last 180 days there were 6 support tickets, 14.3 % fewer than the previous period.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "One P1 outage ticket was resolved during this window.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "Average CSAT score improved to 4.7 (out of 5) from 4.4 previously.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "The current renewal contract runs from 2025-06-01 to 2027-05-31 with an ARR of \u20ac351000.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "The contract does not auto-renew and the notice deadline is 2027-03-02, 121 days away.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "ARR increased by \u20ac13500 (4.0 %) at the last renewal.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "Corvane plans a second-screen companion app launch in spring 2027 and is interested in embeddable live match visualisations.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "A previous analytics proposal was declined last year for budget reasons and is not a priority now.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[2]",
+        "text": "Streaming is described as a big success with audience growth every month, matching the usage trend data showing growth.",
+        "citations": [
+          "calc:meeting_notes#5",
+          "calc:note_conflicts#7"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Do we have an updated budget forecast that could affect the upcoming renewal?",
+        "citations": [
+          "note:N-005"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "Is the client aware of the \u20ac98560 streaming overage estimate and have they approved a larger allowance?",
+        "citations": [
+          "calc:usage_trend#3",
+          "calc:meeting_notes#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Jonas Weber to send details on embeddable live match visualisations.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Prepare a revised streaming allowance proposal addressing the \u20ac98560 overage before the notice deadline (2027-03-02).",
+        "citations": [
+          "calc:usage_trend#3",
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Schedule a renewal check-in meeting before the notice deadline of 2027-03-02 to confirm renewal intent.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_meeting_notes",
+        "get_opportunities",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.028,
+      "source_rows": 5
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.081,
+      "source_rows": 36
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.06,
+      "source_rows": 13
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#5",
+      "seconds": 0.01,
+      "source_rows": 2
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#6",
+      "seconds": 0.008,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.201,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#8",
+      "seconds": 0.256,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#9",
+      "seconds": 0.192,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 1.95,
+      "input_tokens": 3001,
+      "output_tokens": 1112,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 1.95
+    },
+    {
+      "kind": "llm",
+      "step": "repair",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 0.63,
+      "input_tokens": 1226,
+      "output_tokens": 284,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 21,
+      "passed_first_pass": 19,
+      "repaired": 2,
+      "repair_rounds": 1,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 4.73
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "input_tokens": 4227,
+    "output_tokens": 1396,
+    "cost_usd": 0.0,
+    "tool_calls": 8,
+    "seconds": 9.26
+  },
+  "draft": {
+    "headline": {
+      "text": "Corvane Media is currently at low risk of churn.",
+      "citations": [
+        "calc:risk#8"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Risk signals",
+        "claims": [
+          {
+            "text": "The risk assessment tool assigns a risk score of 2, which maps to a low risk level.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "The only risk signal identified is budget language in a recent meeting note.",
+            "citations": [
+              "calc:risk#8",
+              "note:N-005"
+            ]
+          },
+          {
+            "text": "No high-severity data-quality issues were found, giving the dataset high confidence.",
+            "citations": [
+              "calc:data_quality#9"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "Live data usage is stable with a 2.8 % increase versus the same months last year and 82.6 % of the included units used.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "Stats archive usage is stable with a 6.2 % increase versus last year and 87.3 % utilisation.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "Streaming usage is growing, up 25.2 % versus last year and currently at 132.7 % of the included units, resulting in 10 months of over-usage in the past 12 months and an estimated overage cost of \u20ac98560.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "In the last 180 days there were 6 support tickets, 14.3 % fewer than the previous period.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "One P1 outage ticket was resolved during this window.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Average CSAT score improved to 4.7 (out of 5) from 4.4 previously.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "The current renewal contract runs from 2025-06-01 to 2027-05-31 with an ARR of \u20ac351000.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "The contract does not auto-renew and the notice deadline is 2027-03-02, 121 days away.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "ARR increased by \u20ac13500 (4.0 %) at the last renewal.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "Corvane plans a second-screen companion app launch in spring 2027 and is interested in embeddable live match visualisations.",
+            "citations": [
+              "calc:meeting_notes#5"
+            ]
+          },
+          {
+            "text": "A previous analytics proposal was declined last year for budget reasons and is not a priority now.",
+            "citations": [
+              "calc:meeting_notes#5"
+            ]
+          },
+          {
+            "text": "Streaming is described as a big success with audience growth every month, matching the usage trend data showing growth.",
+            "citations": [
+              "calc:meeting_notes#5",
+              "calc:note_conflicts#7"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Do we have an updated budget forecast that could affect the upcoming renewal?",
+        "citations": [
+          "note:N-005"
+        ]
+      },
+      {
+        "text": "Is the client aware of the \u20ac98560 streaming overage estimate and have they approved a larger allowance?",
+        "citations": [
+          "calc:usage_trend#3",
+          "calc:meeting_notes#5"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Jonas Weber to send details on embeddable live match visualisations.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ]
+      },
+      {
+        "text": "Prepare a revised streaming allowance proposal addressing the \u20ac98560 overage before the notice deadline (2027-03-02).",
+        "citations": [
+          "calc:usage_trend#3",
+          "calc:contract_status#2"
+        ]
+      },
+      {
+        "text": "Schedule a renewal check-in meeting before the notice deadline of 2027-03-02 to confirm renewal intent.",
+        "citations": [
+          "calc:contract_status#2"
+        ]
+      }
+    ]
+  }
+}

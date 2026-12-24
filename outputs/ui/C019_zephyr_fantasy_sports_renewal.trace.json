@@ -1,0 +1,538 @@
+{
+  "request": {
+    "client": "Zephyr Fantasy Sports",
+    "trigger": "renewal",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Zephyr Fantasy Sports",
+    "matches": [
+      {
+        "client_id": "C019",
+        "client_name": "Zephyr Fantasy Sports",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "renewal",
+    "question": "The contract is coming up for renewal. What is the position and what should I propose?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_opportunities",
+      "get_meeting_notes",
+      "get_whitespace",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Contract and renewal position",
+      "Usage trends",
+      "Support health",
+      "Relationship context",
+      "Growth options"
+    ],
+    "emphasis": "Lead with renewal dates, notice deadline, auto-renew mechanics and the ARR on the table. Use usage and utilisation to justify the proposal (more volume, right-sizing). Flag risks that could derail the renewal.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 21,
+    "passed_first_pass": 21,
+    "repaired": 0,
+    "repair_rounds": 0,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Zephyr Fantasy Sports contract renews 2027-07-31, auto-renews unless notice is given by 2027-06-01; ARR EUR 154,000.",
+        "citations": [
+          "contracts:K-0033"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "Current contract runs from 2025-08-01 to 2027-07-31 and will auto-renew for the same 24-month term unless notice is given by 2027-06-01.",
+        "citations": [
+          "contracts:K-0033"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "Annual recurring revenue is EUR 154,000, an increase of EUR 6,000 from the previous contract.",
+        "citations": [
+          "contracts:K-0033"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "Notice period is 60 days; the notice deadline is 212 days away as of today (2026-11-01).",
+        "citations": [
+          "contracts:K-0033"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "LIVE_DATA usage averages 3,237.3 thousand API calls per month, utilisation is 92.5% of the included 3,500 units, and the trend is growing.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "STATS_ARCHIVE usage averages 112.0 thousand queries per month, utilisation is 80% of the included 140 units, and the trend is stable.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "WIDGETS usage averages 25.6 million impressions per month, utilisation is 91.4% of the included 28 million, with one month over the included amount and an estimated overage cost of EUR 330.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "Three support tickets were opened in the last 180 days, a 25% decrease from the previous 180-day window.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "One P1 outage ticket (T-0253) was closed after a 20-minute feed interruption.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "Customer satisfaction score averaged 4.0, down from 4.7 in the prior window.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "No meeting notes are recorded for this client, so relationship context is unknown.",
+        "citations": [
+          "calc:data_quality#10"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "There is an open upsell opportunity for additional WIDGETS impressions worth EUR 18,000, currently in Negotiation and expected to close by 2026-11-30.",
+        "citations": [
+          "opp:O-0015"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "WIDGETS usage is already exceeding the included volume, indicating a potential need to raise the impression tier.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Does Zephyr intend to keep the auto-renewal as-is, or are they considering a term change?",
+        "citations": [
+          "contracts:K-0033"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "Are they interested in expanding LIVE_DATA capacity given the 14.8% year-over-year growth?",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[2]",
+        "text": "Can we obtain any recent meeting notes or qualitative feedback to better understand the relationship?",
+        "citations": [
+          "calc:data_quality#10"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Send a formal renewal reminder to the client before the notice deadline of 2027-06-01.",
+        "citations": [
+          "contracts:K-0033"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Propose an increased WIDGETS impression tier to cover the recent overage (EUR 330).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Offer a higher LIVE_DATA volume package aligned with the 92.5% utilisation and growing trend.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[3]",
+        "text": "Arrange a call with the account owner to discuss the open WIDGETS upsell (O-0015) before its expected close date of 2026-11-30.",
+        "citations": [
+          "opp:O-0015"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[4]",
+        "text": "Collect recent relationship notes from the account team to fill the current data gap.",
+        "citations": [
+          "calc:data_quality#10"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_opportunities",
+        "get_meeting_notes",
+        "get_whitespace",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.016,
+      "source_rows": 5
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.156,
+      "source_rows": 31
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.031,
+      "source_rows": 7
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#5",
+      "seconds": 0.031,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#6",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "get_whitespace",
+      "call_id": "whitespace#7",
+      "seconds": 0.192,
+      "source_rows": 6
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#8",
+      "seconds": 0.175,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#9",
+      "seconds": 0.159,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#10",
+      "seconds": 0.11,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 2.58,
+      "input_tokens": 2647,
+      "output_tokens": 1757,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 2.58
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 21,
+      "passed_first_pass": 21,
+      "repaired": 0,
+      "repair_rounds": 0,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 2.87
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "input_tokens": 2647,
+    "output_tokens": 1757,
+    "cost_usd": 0.0,
+    "tool_calls": 9,
+    "seconds": 8.03
+  },
+  "draft": {
+    "headline": {
+      "text": "Zephyr Fantasy Sports contract renews 2027-07-31, auto-renews unless notice is given by 2027-06-01; ARR EUR 154,000.",
+      "citations": [
+        "contracts:K-0033"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Current contract runs from 2025-08-01 to 2027-07-31 and will auto-renew for the same 24-month term unless notice is given by 2027-06-01.",
+            "citations": [
+              "contracts:K-0033"
+            ]
+          },
+          {
+            "text": "Annual recurring revenue is EUR 154,000, an increase of EUR 6,000 from the previous contract.",
+            "citations": [
+              "contracts:K-0033"
+            ]
+          },
+          {
+            "text": "Notice period is 60 days; the notice deadline is 212 days away as of today (2026-11-01).",
+            "citations": [
+              "contracts:K-0033"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage averages 3,237.3 thousand API calls per month, utilisation is 92.5% of the included 3,500 units, and the trend is growing.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STATS_ARCHIVE usage averages 112.0 thousand queries per month, utilisation is 80% of the included 140 units, and the trend is stable.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "WIDGETS usage averages 25.6 million impressions per month, utilisation is 91.4% of the included 28 million, with one month over the included amount and an estimated overage cost of EUR 330.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "Three support tickets were opened in the last 180 days, a 25% decrease from the previous 180-day window.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "One P1 outage ticket (T-0253) was closed after a 20-minute feed interruption.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Customer satisfaction score averaged 4.0, down from 4.7 in the prior window.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "No meeting notes are recorded for this client, so relationship context is unknown.",
+            "citations": [
+              "calc:data_quality#10"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Growth options",
+        "claims": [
+          {
+            "text": "There is an open upsell opportunity for additional WIDGETS impressions worth EUR 18,000, currently in Negotiation and expected to close by 2026-11-30.",
+            "citations": [
+              "opp:O-0015"
+            ]
+          },
+          {
+            "text": "WIDGETS usage is already exceeding the included volume, indicating a potential need to raise the impression tier.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Does Zephyr intend to keep the auto-renewal as-is, or are they considering a term change?",
+        "citations": [
+          "contracts:K-0033"
+        ]
+      },
+      {
+        "text": "Are they interested in expanding LIVE_DATA capacity given the 14.8% year-over-year growth?",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      },
+      {
+        "text": "Can we obtain any recent meeting notes or qualitative feedback to better understand the relationship?",
+        "citations": [
+          "calc:data_quality#10"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Send a formal renewal reminder to the client before the notice deadline of 2027-06-01.",
+        "citations": [
+          "contracts:K-0033"
+        ]
+      },
+      {
+        "text": "Propose an increased WIDGETS impression tier to cover the recent overage (EUR 330).",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      },
+      {
+        "text": "Offer a higher LIVE_DATA volume package aligned with the 92.5% utilisation and growing trend.",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      },
+      {
+        "text": "Arrange a call with the account owner to discuss the open WIDGETS upsell (O-0015) before its expected close date of 2026-11-30.",
+        "citations": [
+          "opp:O-0015"
+        ]
+      },
+      {
+        "text": "Collect recent relationship notes from the account team to fill the current data gap.",
+        "citations": [
+          "calc:data_quality#10"
+        ]
+      }
+    ]
+  }
+}

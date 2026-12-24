@@ -1,0 +1,560 @@
+{
+  "request": {
+    "client": "Novaterra Bet",
+    "trigger": "at_risk",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Novaterra Bet",
+    "matches": [
+      {
+        "client_id": "C024",
+        "client_name": "Novaterra Bet",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "at_risk",
+    "question": "Is this account at risk, why, and what should I do?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_meeting_notes",
+      "get_opportunities",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Risk signals",
+      "Usage trends",
+      "Support health",
+      "Contract and renewal position",
+      "Relationship context"
+    ],
+    "emphasis": "Lead with a plain risk verdict and the strongest evidence for it: declining usage vs last year, support escalations, competitive or budget signals in notes, renewal deadlines, proposed ARR cuts. Also say what is NOT a risk, so the rep can calibrate.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 23,
+    "passed_first_pass": 16,
+    "repaired": 3,
+    "repair_rounds": 1,
+    "removed": 4,
+    "flagged": 0,
+    "removed_claims": [
+      {
+        "path": "sections[3].claims[2]",
+        "text": "ARR increased by \u20ac29,000 (+4.1 %) at the last renewal in 2025.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": false,
+        "problems": [
+          "unsupported number 2025"
+        ]
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Schedule a relationship health call soon to capture notes and assess any hidden risks.",
+        "citations": [],
+        "ok": false,
+        "problems": [
+          "no citation"
+        ]
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Review the cross-sell opportunity O-0018 and plan next steps to advance it before the end of Q1 2027.",
+        "citations": [
+          "calc:opportunities#6"
+        ],
+        "ok": false,
+        "problems": [
+          "unsupported number 2027"
+        ]
+      },
+      {
+        "path": "next_steps[3]",
+        "text": "Set a reminder to review renewal terms and send a proposal by 2027-05-04 (90 days before notice deadline).",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": false,
+        "problems": [
+          "unsupported date 2027-05-04"
+        ]
+      }
+    ],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Novaterra Bet appears low risk overall; usage is stable or growing, only one low-priority support ticket, and the contract is active with a renewal due in about one year.",
+        "citations": [
+          "calc:risk#8",
+          "calc:usage_trend#3",
+          "calc:support_summary#4",
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "The automated risk model assigns a low risk level (score 1) to the account.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "Only one open support ticket (priority P4) is recorded in the last 180 days, contributing a single point to the risk score.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "There are no recorded budget cuts, competitive win-backs, or renewal deadline pressures in the data.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "INTEGRITY usage is stable with a -1.7 % change versus the same months last year and 89.1 % utilisation.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "LIVE_DATA usage is stable with a +1.2 % change versus last year and 73.4 % utilisation.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "ODDS_PRE usage is growing with an 11.2 % increase versus last year and is slightly over the included quota (106.2 % utilisation).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "ODDS_LIVE and STREAM usage are stable with small positive changes versus last year and utilisation under 91 %.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "One ticket (P4, Access) opened on 2026-10-22 remains open after 10 days; no high-priority tickets were reported in the recent window.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Ticket volume fell 66.7 % compared with the prior 180-day period (1 vs 3 tickets).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "No CSAT responses were collected in the last 180 days, so customer satisfaction is unknown.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "Current contract runs from 2025-11-01 to 2027-10-31 with an ARR of \u20ac728,000.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "The contract does not auto-renew; a renewal must be signed before the notice deadline of 2027-08-02 (274 days away).",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "No meeting notes exist for this client, leaving recent relationship details unknown.",
+        "citations": [
+          "calc:note_conflicts#7",
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "A cross-sell opportunity for bet-builder widgets worth \u20ac50,000 is open and expected to close by 2027-01-31.",
+        "citations": [
+          "calc:opportunities#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Are there any recent budget or competitive signals not captured in the system that could affect renewal?",
+        "citations": [
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "Can we obtain CSAT feedback for the open ticket to gauge satisfaction?",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[2]",
+        "text": "Would the account benefit from a proactive check-in meeting given the lack of recent notes?",
+        "citations": [
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Maya Lindgren to follow up on ticket T-0286 and confirm expected resolution date.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_meeting_notes",
+        "get_opportunities",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.018,
+      "source_rows": 7
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.105,
+      "source_rows": 57
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.017,
+      "source_rows": 4
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#5",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#6",
+      "seconds": 0.0,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.199,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#8",
+      "seconds": 0.166,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#9",
+      "seconds": 0.166,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 2.0,
+      "input_tokens": 2885,
+      "output_tokens": 1308,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 2.02
+    },
+    {
+      "kind": "llm",
+      "step": "repair",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 1.82,
+      "input_tokens": 2485,
+      "output_tokens": 1257,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 23,
+      "passed_first_pass": 16,
+      "repaired": 3,
+      "repair_rounds": 1,
+      "removed": 4,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 4.24
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "input_tokens": 5370,
+    "output_tokens": 2565,
+    "cost_usd": 0.0,
+    "tool_calls": 8,
+    "seconds": 10.08
+  },
+  "draft": {
+    "headline": {
+      "text": "Novaterra Bet appears low risk overall; usage is stable or growing, only one low-priority support ticket, and the contract is active with a renewal due in about one year.",
+      "citations": [
+        "calc:risk#8",
+        "calc:usage_trend#3",
+        "calc:support_summary#4",
+        "calc:contract_status#2"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Risk signals",
+        "claims": [
+          {
+            "text": "The automated risk model assigns a low risk level (score 1) to the account.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "Only one open support ticket (priority P4) is recorded in the last 180 days, contributing a single point to the risk score.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "There are no recorded budget cuts, competitive win-backs, or renewal deadline pressures in the data.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "INTEGRITY usage is stable with a -1.7 % change versus the same months last year and 89.1 % utilisation.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "LIVE_DATA usage is stable with a +1.2 % change versus last year and 73.4 % utilisation.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "ODDS_PRE usage is growing with an 11.2 % increase versus last year and is slightly over the included quota (106.2 % utilisation).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "ODDS_LIVE and STREAM usage are stable with small positive changes versus last year and utilisation under 91 %.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "One ticket (P4, Access) opened on 2026-10-22 remains open after 10 days; no high-priority tickets were reported in the recent window.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Ticket volume fell 66.7 % compared with the prior 180-day period (1 vs 3 tickets).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "No CSAT responses were collected in the last 180 days, so customer satisfaction is unknown.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Current contract runs from 2025-11-01 to 2027-10-31 with an ARR of \u20ac728,000.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "The contract does not auto-renew; a renewal must be signed before the notice deadline of 2027-08-02 (274 days away).",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "No meeting notes exist for this client, leaving recent relationship details unknown.",
+            "citations": [
+              "calc:note_conflicts#7",
+              "calc:data_quality#9"
+            ]
+          },
+          {
+            "text": "A cross-sell opportunity for bet-builder widgets worth \u20ac50,000 is open and expected to close by 2027-01-31.",
+            "citations": [
+              "calc:opportunities#6"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Are there any recent budget or competitive signals not captured in the system that could affect renewal?",
+        "citations": [
+          "calc:data_quality#9"
+        ]
+      },
+      {
+        "text": "Can we obtain CSAT feedback for the open ticket to gauge satisfaction?",
+        "citations": [
+          "calc:support_summary#4"
+        ]
+      },
+      {
+        "text": "Would the account benefit from a proactive check-in meeting given the lack of recent notes?",
+        "citations": [
+          "calc:data_quality#9"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Maya Lindgren to follow up on ticket T-0286 and confirm expected resolution date.",
+        "citations": [
+          "calc:support_summary#4"
+        ]
+      }
+    ]
+  }
+}

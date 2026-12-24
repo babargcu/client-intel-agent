@@ -1,0 +1,256 @@
+[
+  {
+    "call_id": "client_profile#1",
+    "tool": "get_client_profile",
+    "inputs": {
+      "client_id": "C004"
+    },
+    "output": {
+      "client_id": "C004",
+      "client_name": "Quillon Esports",
+      "segment": "Fantasy & Gaming",
+      "country": "ES",
+      "account_owner": "Elif Aydin",
+      "tier": "Growth",
+      "customer_since": "2026-09-01",
+      "years_as_customer": 0.2
+    },
+    "source_ids": [
+      "client:C004"
+    ]
+  },
+  {
+    "call_id": "contract_status#2",
+    "tool": "get_contract_status",
+    "inputs": {
+      "client_id": "C004",
+      "as_of": "2026-11-01"
+    },
+    "output": {
+      "as_of": "2026-11-01",
+      "current_contract": {
+        "contract_id": "K-0006",
+        "contract_type": "new",
+        "status_label": "active",
+        "start_date": "2026-09-01",
+        "end_date": "2027-08-31",
+        "term_months": 12,
+        "auto_renew": true,
+        "notice_period_days": 30,
+        "arr_eur": 48000,
+        "signed_date": "2026-08-09",
+        "products": [
+          {
+            "product_id": "LIVE_DATA",
+            "line_id": "L-00019",
+            "annual_fee_eur": 48000,
+            "included_units_monthly": 2000,
+            "overage_rate_eur_per_unit": 6.0
+          }
+        ],
+        "days_to_end": 303,
+        "notice_deadline": "2027-08-01",
+        "days_to_notice_deadline": 273,
+        "notice_deadline_passed": false,
+        "renewal_mechanics": "Auto-renews for the same term unless notice is given by the notice deadline."
+      },
+      "pending_contracts": [],
+      "renewal_comparison_base": "current contract ARR",
+      "open_renewal_opportunities": [],
+      "warnings": []
+    },
+    "source_ids": [
+      "contracts:K-0006",
+      "line:L-00019"
+    ]
+  },
+  {
+    "call_id": "usage_trend#3",
+    "tool": "get_usage_trend",
+    "inputs": {
+      "client_id": "C004",
+      "as_of": "2026-11-01"
+    },
+    "output": {
+      "as_of": "2026-11-01",
+      "last_complete_month": "2026-10",
+      "window_months": 3,
+      "overage_lookback_months": 12,
+      "products": [
+        {
+          "product_id": "LIVE_DATA",
+          "usage_unit": "API calls (thousands)",
+          "held_on_current_contract": true,
+          "first_month": "2026-09",
+          "last_month": "2026-10",
+          "months_of_data": 2,
+          "recent_window": "2026-08 to 2026-10",
+          "recent_total": null,
+          "recent_monthly_avg": null,
+          "same_window_last_year_total": null,
+          "previous_window_total": null,
+          "change_vs_last_year_pct": null,
+          "change_vs_previous_window_pct": null,
+          "missing_months": [],
+          "monthly": [
+            {
+              "month": "2026-09",
+              "units_used": 523.0,
+              "included_units": 2000.0,
+              "usage_id": "U-00265"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 800.0,
+              "included_units": 2000.0,
+              "usage_id": "U-00266"
+            }
+          ],
+          "comparison_note": "Not enough history for a year-on-year comparison",
+          "trend": "unknown",
+          "trend_basis": null,
+          "recent_utilisation_pct": null,
+          "months_over_included_last_12": 0,
+          "months_over_included_list": [],
+          "estimated_overage_last_12_eur": 0,
+          "months_without_contract_volume": [],
+          "high_utilisation": false
+        }
+      ],
+      "note": "Units differ by product; never add usage across products."
+    },
+    "source_ids": [
+      "line:L-00019",
+      "usage:U-00265",
+      "usage:U-00266"
+    ]
+  },
+  {
+    "call_id": "support_summary#4",
+    "tool": "get_support_summary",
+    "inputs": {
+      "client_id": "C004",
+      "window_days": 180,
+      "as_of": "2026-11-01"
+    },
+    "output": {
+      "window_days": 180,
+      "window_start": "2026-05-05",
+      "window_end": "2026-11-01",
+      "tickets_in_window": 0,
+      "tickets_in_previous_window": 0,
+      "change_in_ticket_count_pct": null,
+      "by_priority": {},
+      "by_category": {},
+      "by_category_previous_window": {},
+      "p1_p2_in_window": 0,
+      "p1_p2_in_previous_window": 0,
+      "avg_csat_in_window": null,
+      "csat_responses_in_window": 0,
+      "avg_csat_previous_window": null,
+      "csat_responses_previous_window": 0,
+      "open_tickets": [],
+      "notable_tickets": [],
+      "total_tickets_all_time": 0
+    },
+    "source_ids": []
+  },
+  {
+    "call_id": "meeting_notes#5",
+    "tool": "get_meeting_notes",
+    "inputs": {
+      "client_id": "C004"
+    },
+    "output": {
+      "notes": [],
+      "note_count": 0,
+      "stale_after_days": 180,
+      "most_recent_note_days_ago": null,
+      "no_notes": true
+    },
+    "source_ids": []
+  },
+  {
+    "call_id": "opportunities#6",
+    "tool": "get_opportunities",
+    "inputs": {
+      "client_id": "C004"
+    },
+    "output": {
+      "open": [],
+      "closed_last_365_days": [
+        {
+          "opp_id": "O-0004",
+          "opp_type": "new_business",
+          "product_id": "LIVE_DATA",
+          "stage": "Closed Won",
+          "amount_eur": 48000,
+          "created_date": "2026-06-02",
+          "expected_close_date": "2026-08-20",
+          "owner": "Elif Aydin",
+          "next_step": "Signed",
+          "overdue": false
+        }
+      ],
+      "closed_earlier": [],
+      "open_pipeline_eur": 0,
+      "open_non_renewal_pipeline_eur": 0
+    },
+    "source_ids": [
+      "opp:O-0004"
+    ]
+  },
+  {
+    "call_id": "note_conflicts#7",
+    "tool": "check_note_conflicts",
+    "inputs": {
+      "client_id": "C004"
+    },
+    "output": {
+      "conflicts": [],
+      "consistent": [],
+      "method": "keyword match of product terms + direction words in note sentences, compared with the usage trend label"
+    },
+    "source_ids": []
+  },
+  {
+    "call_id": "risk#8",
+    "tool": "assess_risk",
+    "inputs": {
+      "client_id": "C004"
+    },
+    "output": {
+      "risk_score": 0,
+      "risk_level": "low",
+      "signals": [],
+      "rule": "high if score >= 6, medium if >= 3, else low; points per signal shown"
+    },
+    "source_ids": []
+  },
+  {
+    "call_id": "data_quality#9",
+    "tool": "check_data_quality",
+    "inputs": {
+      "client_id": "C004"
+    },
+    "output": {
+      "issues": [
+        {
+          "kind": "short_history",
+          "severity": "medium",
+          "detail": "LIVE_DATA: only 2 months of usage (since 2026-09); trends are not reliable",
+          "product_id": "LIVE_DATA"
+        },
+        {
+          "kind": "no_notes",
+          "severity": "low",
+          "detail": "No meeting notes for this client; relationship context is unknown"
+        }
+      ],
+      "issue_count": 2,
+      "confidence": "medium",
+      "confidence_rule": "low if any high-severity issue or 4+ medium; medium if any medium; else high"
+    },
+    "source_ids": []
+  }
+]

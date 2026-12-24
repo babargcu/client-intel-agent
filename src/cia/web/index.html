@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>Client intelligence</h1>
+        <p class="sub">Cited client briefings from the starter data · as of 2026-11-01</p>
+      </div>
+    </div>
+    <div id="providers" class="providers" aria-label="Model providers"></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="tab active" data-tab="brief" aria-selected="true">Briefing</button>
+    <button role="tab" class="tab" data-tab="portfolio" aria-selected="false">Portfolio</button>
+    <button role="tab" class="tab" data-tab="checks" aria-selected="false">Tests &amp; evaluation</button>
+  </nav>
+
+  <main>
+    <!-- Briefing -->
+    <section id="tab-brief" class="panel active" role="tabpanel">
+      <div class="layout">
+        <form id="brief-form" class="card form" autocomplete="off">
+          <h2>New briefing</h2>
+          <label for="client">Client <span class="hint">name as you would type it, or ID</span></label>
+          <div class="combo">
+            <input id="client" placeholder="e.g. a client name or C001" required role="combobox"
+                   aria-autocomplete="list" aria-expanded="false" aria-controls="client-options">
+            <ul id="client-options" class="combo-list hidden" role="listbox" aria-label="Clients"></ul>
+          </div>
+
+          <span class="label">Trigger</span>
+          <div id="triggers" class="segmented" role="radiogroup" aria-label="Trigger"></div>
+          <p id="trigger-question" class="question"></p>
+
+          <label for="context">Rep context <span class="hint">optional</span></label>
+          <textarea id="context" rows="3" placeholder="What does the rep want to know?"></textarea>
+          <label class="check"><input type="checkbox" id="redteam">
+            <span><b>Red-team mode</b> <span class="hint">inject 5 known-bad claims to prove the checker catches them</span></span></label>
+
+          <span class="label">Writer</span>
+          <div id="modes" class="segmented small" role="radiogroup" aria-label="Writer"></div>
+
+          <button id="generate" type="submit" class="primary">Generate briefing</button>
+          <p id="form-error" class="error" role="alert"></p>
+
+          <div class="samples">
+            <span class="label">Sample requests</span>
+            <div id="samples"></div>
+          </div>
+        </form>
+
+        <div class="result">
+          <div id="empty" class="card empty">
+            <p>Pick a client and a trigger, then generate a briefing.</p>
+            <p class="muted">Every figure comes from a deterministic tool and is checked against the evidence before it is
+              shown. Click any <span class="chip demo">citation</span> to see the evidence behind it.</p>
+          </div>
+
+          <div id="loading" class="card empty hidden" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="loading-text">Running tools…</p>
+          </div>
+
+          <div id="output" class="hidden">
+            <div id="summary" class="summary"></div>
+            <nav class="subtabs" role="tablist">
+              <button class="subtab active" data-sub="md">Briefing</button>
+              <button class="subtab" data-sub="verify">Verification</button>
+              <button class="subtab" data-sub="evidence">Evidence</button>
+              <button class="subtab" data-sub="trace">Trace</button>
+            </nav>
+            <article id="sub-md" class="card sub markdown"></article>
+            <div id="sub-verify" class="card sub hidden"></div>
+            <div id="sub-evidence" class="card sub hidden"></div>
+            <div id="sub-trace" class="card sub hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="tab-portfolio" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2>Portfolio</h2>
+            <p class="muted">All clients, scored by transparent rules. Click a column to sort, a row to open an
+              at-risk briefing.</p>
+          </div>
+          <input id="pf-filter" type="search" placeholder="Filter clients…" aria-label="Filter clients">
+        </div>
+        <div class="table-wrap">
+          <table id="pf-table">
+            <thead><tr>
+              <th data-key="client_name">Client</th><th data-key="tier">Tier</th>
+              <th data-key="arr_eur" class="num">ARR (EUR)</th><th data-key="end_date">Ends</th>
+              <th data-key="risk_score" class="num">Risk</th><th data-key="top_risk">Top risk signal</th>
+              <th data-key="growth_score" class="num">Growth</th><th data-key="top_growth">Top growth signal</th>
+              <th data-key="confidence">Data</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tests & evaluation -->
+    <section id="tab-checks" class="panel" role="tabpanel">
+      <div class="layout checks">
+        <div class="card">
+          <h2>Run checks</h2>
+          <p class="muted">Runs the same commands as the terminal and streams their output here.</p>
+          <div class="job">
+            <button class="primary" data-job="tests">Run all tests</button>
+            <p>Unit, edge-case and end-to-end tests (offline, about 2 minutes).</p>
+          </div>
+          <div class="job">
+            <button data-job="eval">Run evaluation (offline)</button>
+            <p>29 briefings, independent fact check and mutation test.</p>
+          </div>
+          <div class="job">
+            <button data-job="eval_live" id="eval-live">Run evaluation (live model)</button>
+            <p>Same, with the model writing. Needs an API key; slower on a free tier.</p>
+          </div>
+          <p id="job-error" class="error" role="alert"></p>
+        </div>
+        <div class="card">
+          <div class="row-between">
+            <h2>Output</h2>
+            <span id="job-status" class="badge">idle</span>
+          </div>
+          <pre id="job-log" class="log" aria-live="polite">No job run yet.</pre>
+          <div id="job-results" class="markdown"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Evidence drawer -->
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="drawer-title">Evidence</h3>
+      <button id="drawer-close" class="icon" aria-label="Close">✕</button>
+    </div>
+    <div id="drawer-body"></div>
+  </aside>
+  <div id="scrim" class="scrim hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

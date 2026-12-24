@@ -1,0 +1,684 @@
+{
+  "request": {
+    "client": "Halden Bet",
+    "trigger": "at_risk",
+    "rep_context": "Usage feels down and they have been complaining. How worried should I be?"
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Halden Bet",
+    "matches": [
+      {
+        "client_id": "C001",
+        "client_name": "Halden Bet",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "at_risk",
+    "question": "Is this account at risk, why, and what should I do?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_meeting_notes",
+      "get_opportunities",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Risk signals",
+      "Usage trends",
+      "Support health",
+      "Contract and renewal position",
+      "Relationship context"
+    ],
+    "emphasis": "Lead with a plain risk verdict and the strongest evidence for it: declining usage vs last year, support escalations, competitive or budget signals in notes, renewal deadlines, proposed ARR cuts. Also say what is NOT a risk, so the rep can calibrate.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "template",
+  "verification": {
+    "claims_checked": 31,
+    "passed_first_pass": 31,
+    "repaired": 0,
+    "repair_rounds": 0,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Halden Bet: high risk (score 16). Strongest signals: LIVE_DATA -36.3% vs same months last year; ODDS_LIVE -40.0% vs same months last year.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "Risk level high (score 16; high if score >= 6, medium if >= 3, else low; points per signal shown).",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "Major usage decline: LIVE_DATA -36.3% vs same months last year.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "Major usage decline: ODDS_LIVE -40.0% vs same months last year.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[3]",
+        "text": "ARR reduction proposed: renewal O-0001 proposes -28.0% vs current ARR.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[4]",
+        "text": "Support escalation: 8 P1/P2 tickets in last 180 days vs 3 in the previous window.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[5]",
+        "text": "Risk language in notes: N-002: complain, cooler, service credits; N-003: trialling, budget, reduced, reduce.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[6]",
+        "text": "Low CSAT: average CSAT 1.5 in window.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "ODDS_LIVE: declining; -40.0% vs same months last year (2026-08 to 2026-10); -8.8% vs the previous 3 months; running at 57.8% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "LIVE_DATA: declining; -36.3% vs same months last year (2026-08 to 2026-10); -9.7% vs the previous 3 months; running at 59.4% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "STREAM: stable; -9.7% vs same months last year (2026-08 to 2026-10); +23.2% vs the previous 3 months; running at 55.6% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "ODDS_PRE: stable; -1.2% vs same months last year (2026-08 to 2026-10); +24.2% vs the previous 3 months; running at 85.3% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[4]",
+        "text": "LIVE_DATA exceeded included volume in 1 of the last 12 months (estimated overage EUR 228).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[5]",
+        "text": "ODDS_LIVE exceeded included volume in 5 of the last 12 months (estimated overage EUR 21,285).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "9 tickets in the last 180 days vs 3 in the previous 180; 8 were P1/P2 (previously 3).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Main categories: Latency (5), Data accuracy (2), Outage (1).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "Average CSAT 1.5 from 6 responses (previous window 3.7).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[3]",
+        "text": "Open P2 ticket T-0279: Missing corner and card events in live feed (open 20 days).",
+        "citations": [
+          "calc:support_summary#4",
+          "ticket:T-0279"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[4]",
+        "text": "Open P1 ticket T-0284: In-play latency spike during evening fixtures (open 11 days).",
+        "citations": [
+          "calc:support_summary#4",
+          "ticket:T-0284"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[5]",
+        "text": "P1 Latency ticket T-0249 on 2026-08-09: In-play odds feed stalled during peak fixtures.",
+        "citations": [
+          "calc:support_summary#4",
+          "ticket:T-0249"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "Contract K-0002 runs 2025-02-01 to 2027-01-31 (91 days left) at ARR EUR 752,000.",
+        "citations": [
+          "calc:contract_status#2",
+          "contracts:K-0002"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "Notice deadline is 2026-12-02 (60 days' notice). Auto-renews for the same term unless notice is given by the notice deadline.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "At the last renewal ARR moved from EUR 692,000 to EUR 752,000 (+8.7%).",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[3]",
+        "text": "Products on the contract: LIVE_DATA, ODDS_PRE, ODDS_LIVE, STREAM.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[4]",
+        "text": "Renewal opportunity O-0001 (Negotiation) proposes ARR EUR 541,500, -28.0% vs current contract ARR. Next step: Client asked for pricing on reduced in-play scope.",
+        "citations": [
+          "calc:contract_status#2",
+          "opp:O-0001"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "Renewal pre-discussion on 2026-10-07 (Maya Lindgren): Head of trading mentioned they are trialling another in-play odds supplier \"for two leagues\" since the summer. Procurement wants pricing for a reduced in-play scope at renewal. Budget pressure from their finance team.",
+        "citations": [
+          "calc:meeting_notes#5",
+          "note:N-003"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "Service call on 2026-06-12 (Maya Lindgren): Complaints about in-play price delays during the busy June fixtures. They say traders suspended markets manually several times. Asked for a written explanation and service credits.",
+        "citations": [
+          "calc:meeting_notes#5",
+          "note:N-002"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[2]",
+        "text": "Quarterly review on 2025-11-20 (Maya Lindgren, over 180 days ago): Good quarter overall. Trading team happy with in-play coverage and pre-match pricing. They raised the price increase at the last renewal again but accepted it \"for now\".",
+        "citations": [
+          "calc:meeting_notes#5",
+          "note:N-001"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Agree the renewal position before the notice deadline 2026-12-02.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Check status of open tickets T-0279, T-0284 before the next conversation.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Ask what is driving the LIVE_DATA decline (-36.3% vs last year).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_meeting_notes",
+        "get_opportunities",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.0,
+      "source_rows": 7
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.083,
+      "source_rows": 46
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.048,
+      "source_rows": 12
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#5",
+      "seconds": 0.001,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#6",
+      "seconds": 0.024,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.135,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#8",
+      "seconds": 0.204,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#9",
+      "seconds": 0.188,
+      "source_rows": 0
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "template",
+      "seconds": 0.0
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 31,
+      "passed_first_pass": 31,
+      "repaired": 0,
+      "repair_rounds": 0,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 0.86
+    }
+  ],
+  "totals": {
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "tool_calls": 8,
+    "seconds": 0.86
+  },
+  "draft": {
+    "headline": {
+      "text": "Halden Bet: high risk (score 16). Strongest signals: LIVE_DATA -36.3% vs same months last year; ODDS_LIVE -40.0% vs same months last year.",
+      "citations": [
+        "calc:risk#8"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Risk signals",
+        "claims": [
+          {
+            "text": "Risk level high (score 16; high if score >= 6, medium if >= 3, else low; points per signal shown).",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "Major usage decline: LIVE_DATA -36.3% vs same months last year.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "Major usage decline: ODDS_LIVE -40.0% vs same months last year.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "ARR reduction proposed: renewal O-0001 proposes -28.0% vs current ARR.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "Support escalation: 8 P1/P2 tickets in last 180 days vs 3 in the previous window.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "Risk language in notes: N-002: complain, cooler, service credits; N-003: trialling, budget, reduced, reduce.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "Low CSAT: average CSAT 1.5 in window.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "ODDS_LIVE: declining; -40.0% vs same months last year (2026-08 to 2026-10); -8.8% vs the previous 3 months; running at 57.8% of included volume.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "LIVE_DATA: declining; -36.3% vs same months last year (2026-08 to 2026-10); -9.7% vs the previous 3 months; running at 59.4% of included volume.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STREAM: stable; -9.7% vs same months last year (2026-08 to 2026-10); +23.2% vs the previous 3 months; running at 55.6% of included volume.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "ODDS_PRE: stable; -1.2% vs same months last year (2026-08 to 2026-10); +24.2% vs the previous 3 months; running at 85.3% of included volume.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "LIVE_DATA exceeded included volume in 1 of the last 12 months (estimated overage EUR 228).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "ODDS_LIVE exceeded included volume in 5 of the last 12 months (estimated overage EUR 21,285).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "9 tickets in the last 180 days vs 3 in the previous 180; 8 were P1/P2 (previously 3).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Main categories: Latency (5), Data accuracy (2), Outage (1).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Average CSAT 1.5 from 6 responses (previous window 3.7).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Open P2 ticket T-0279: Missing corner and card events in live feed (open 20 days).",
+            "citations": [
+              "calc:support_summary#4",
+              "ticket:T-0279"
+            ]
+          },
+          {
+            "text": "Open P1 ticket T-0284: In-play latency spike during evening fixtures (open 11 days).",
+            "citations": [
+              "calc:support_summary#4",
+              "ticket:T-0284"
+            ]
+          },
+          {
+            "text": "P1 Latency ticket T-0249 on 2026-08-09: In-play odds feed stalled during peak fixtures.",
+            "citations": [
+              "calc:support_summary#4",
+              "ticket:T-0249"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Contract K-0002 runs 2025-02-01 to 2027-01-31 (91 days left) at ARR EUR 752,000.",
+            "citations": [
+              "calc:contract_status#2",
+              "contracts:K-0002"
+            ]
+          },
+          {
+            "text": "Notice deadline is 2026-12-02 (60 days' notice). Auto-renews for the same term unless notice is given by the notice deadline.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "At the last renewal ARR moved from EUR 692,000 to EUR 752,000 (+8.7%).",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "Products on the contract: LIVE_DATA, ODDS_PRE, ODDS_LIVE, STREAM.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "Renewal opportunity O-0001 (Negotiation) proposes ARR EUR 541,500, -28.0% vs current contract ARR. Next step: Client asked for pricing on reduced in-play scope.",
+            "citations": [
+              "calc:contract_status#2",
+              "opp:O-0001"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "Renewal pre-discussion on 2026-10-07 (Maya Lindgren): Head of trading mentioned they are trialling another in-play odds supplier \"for two leagues\" since the summer. Procurement wants pricing for a reduced in-play scope at renewal. Budget pressure from their finance team.",
+            "citations": [
+              "calc:meeting_notes#5",
+              "note:N-003"
+            ]
+          },
+          {
+            "text": "Service call on 2026-06-12 (Maya Lindgren): Complaints about in-play price delays during the busy June fixtures. They say traders suspended markets manually several times. Asked for a written explanation and service credits.",
+            "citations": [
+              "calc:meeting_notes#5",
+              "note:N-002"
+            ]
+          },
+          {
+            "text": "Quarterly review on 2025-11-20 (Maya Lindgren, over 180 days ago): Good quarter overall. Trading team happy with in-play coverage and pre-match pricing. They raised the price increase at the last renewal again but accepted it \"for now\".",
+            "citations": [
+              "calc:meeting_notes#5",
+              "note:N-001"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [],
+    "next_steps": [
+      {
+        "text": "Agree the renewal position before the notice deadline 2026-12-02.",
+        "citations": [
+          "calc:contract_status#2"
+        ]
+      },
+      {
+        "text": "Check status of open tickets T-0279, T-0284 before the next conversation.",
+        "citations": [
+          "calc:support_summary#4"
+        ]
+      },
+      {
+        "text": "Ask what is driving the LIVE_DATA decline (-36.3% vs last year).",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+# Planner configuration: which analyses each trigger needs and what to emphasise.
+# Add a trigger here and it works end to end with no code change.
+# Tools available: get_client_profile, get_contract_status, get_usage_trend,
+# get_whitespace, get_support_summary, get_opportunities, get_meeting_notes,
+# check_data_quality, check_note_conflicts, assess_risk, assess_growth
+
+triggers:
+  renewal:
+    question: "The contract is coming up for renewal. What is the position and what should I propose?"
+    tools: [get_client_profile, get_contract_status, get_usage_trend, get_support_summary,
+            get_opportunities, get_meeting_notes, get_whitespace, check_note_conflicts, assess_risk,
+            check_data_quality]
+    sections: [Contract and renewal position, Usage trends, Support health, Relationship context, Growth options]
+    emphasis: >
+      Lead with renewal dates, notice deadline, auto-renew mechanics and the ARR on the table.
+      Use usage and utilisation to justify the proposal (more volume, right-sizing).
+      Flag risks that could derail the renewal.
+
+  meeting_prep:
+    question: "I am meeting the client soon. What do I need to know?"
+    tools: [get_client_profile, get_contract_status, get_usage_trend, get_support_summary,
+            get_opportunities, get_meeting_notes, check_note_conflicts, check_data_quality]
+    sections: [Relationship context, Contract and renewal position, Usage trends, Support health, Open opportunities]
+    emphasis: >
+      Lead with what changed recently and what was promised in past meetings.
+      Surface anything the client may raise (incidents, open tickets) and any
+      contradiction between notes and data as questions to clarify in the meeting.
+
+  upsell:
+    question: "Where can we grow this account (more volume or new products)?"
+    tools: [get_client_profile, get_contract_status, get_usage_trend, get_whitespace,
+            get_opportunities, get_meeting_notes, get_support_summary, assess_growth, check_data_quality]
+    sections: [Growth options, Usage trends, Open opportunities, Relationship context, Support health]
+    emphasis: >
+      Lead with the best-evidenced growth options: products near or over included volume
+      (more volume) and white-space products with peer adoption or stated interest (new products).
+      Mention blockers (lost opportunities, missing prerequisites, open support issues).
+
+  at_risk:
+    question: "Is this account at risk, why, and what should I do?"
+    tools: [get_client_profile, get_contract_status, get_usage_trend, get_support_summary,
+            get_meeting_notes, get_opportunities, check_note_conflicts, assess_risk, check_data_quality]
+    sections: [Risk signals, Usage trends, Support health, Contract and renewal position, Relationship context]
+    emphasis: >
+      Lead with a plain risk verdict and the strongest evidence for it: declining usage vs last year,
+      support escalations, competitive or budget signals in notes, renewal deadlines, proposed ARR cuts.
+      Also say what is NOT a risk, so the rep can calibrate.
+
+  # Example of a trigger added through configuration only (stretch goal).
+  qbr:
+    question: "Prepare a quarterly business review: what happened last quarter and what is next?"
+    tools: [get_client_profile, get_usage_trend, get_support_summary, get_opportunities,
+            get_meeting_notes, get_contract_status, check_data_quality]
+    sections: [Usage trends, Support health, Open opportunities, Contract and renewal position]
+    emphasis: >
+      Summarise the last quarter versus the one before and the same quarter last year,
+      service quality, and agreed next steps.

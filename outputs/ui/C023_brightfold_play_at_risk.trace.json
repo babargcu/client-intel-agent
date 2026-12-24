@@ -1,0 +1,560 @@
+{
+  "request": {
+    "client": "Brightfold Play",
+    "trigger": "at_risk",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Brightfold Play",
+    "matches": [
+      {
+        "client_id": "C023",
+        "client_name": "Brightfold Play",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "at_risk",
+    "question": "Is this account at risk, why, and what should I do?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_meeting_notes",
+      "get_opportunities",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Risk signals",
+      "Usage trends",
+      "Support health",
+      "Contract and renewal position",
+      "Relationship context"
+    ],
+    "emphasis": "Lead with a plain risk verdict and the strongest evidence for it: declining usage vs last year, support escalations, competitive or budget signals in notes, renewal deadlines, proposed ARR cuts. Also say what is NOT a risk, so the rep can calibrate.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 22,
+    "passed_first_pass": 21,
+    "repaired": 1,
+    "repair_rounds": 1,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Brightfold Play is not currently at risk - usage is stable or growing, support tickets have fallen to zero, and the contract is active with auto-renewal.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "The automated risk assessment returned a risk score of 0 and a low risk level.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "No negative risk signals such as budget cuts, competitive moves, or renewal objections are present in the data.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "The only data-quality issue is the lack of meeting notes, so relationship context is unknown.",
+        "citations": [
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "LIVE_DATA usage is growing 13.6 % versus the same months last year, with recent monthly average 3622.7 thousand API calls and 90.6 % utilisation.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "STATS_ARCHIVE usage is growing 14.5 % versus last year, with recent monthly average 165.3 thousand queries and utilisation above the included amount (103.3 %).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "ODDS_PRE usage is stable overall but down 3.0 % versus last year, with recent monthly average 362.0 thousand markets priced and 56.6 % utilisation.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "WIDGETS usage is stable, up 6.7 % versus last year, with recent monthly average 27.6 million impressions and 86.1 % utilisation.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "In the last 180 days there have been zero support tickets, down from three tickets in the prior 180-day window (-100 % change).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "No priority-1 or priority-2 tickets were opened in the recent window.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "Customer satisfaction data is unavailable for the recent window, but the previous window had an average CSAT of 4.0 from one response.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "The current contract is active, runs from 2024-11-01 to 2027-10-31, and auto-renews unless notice is given by 2027-09-01.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "Annual recurring revenue (ARR) on the contract is \u20ac248,000.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "An open renewal opportunity (O-0017) in qualification stage proposes \u20ac258,000 ARR, a \u20ac10,000 increase (4 % higher) over the current ARR, with an expected close date of 2027-10-15.",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:opportunities#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[3]",
+        "text": "The renewal mechanics are automatic, so no immediate action is required beyond a proactive conversation.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "There are no meeting notes on record, so recent interactions or strategic discussions are unknown.",
+        "citations": [
+          "calc:meeting_notes#5",
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Are there any recent strategic discussions, budget reviews, or competitor considerations that are not captured in the system?",
+        "citations": [
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "Is the client aware of the upcoming renewal notice deadline of 2027-09-01?",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Schedule an early renewal conversation with Brightfold Play before 2027-09-01 to confirm the proposed increase and address any hidden concerns.",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:opportunities#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Monitor STATS_ARCHIVE utilisation to ensure overage does not exceed the projected \u20ac2,850 in the next 12 months.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Add a meeting note after the next client call to fill the relationship-context gap.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[3]",
+        "text": "Review CSAT collection processes to obtain recent satisfaction data.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_meeting_notes",
+        "get_opportunities",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.017,
+      "source_rows": 6
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.186,
+      "source_rows": 43
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.016,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#5",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#6",
+      "seconds": 0.0,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.164,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#8",
+      "seconds": 0.18,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#9",
+      "seconds": 0.148,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 1.87,
+      "input_tokens": 2617,
+      "output_tokens": 1266,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 1.87
+    },
+    {
+      "kind": "llm",
+      "step": "repair",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 0.44,
+      "input_tokens": 1201,
+      "output_tokens": 225,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 22,
+      "passed_first_pass": 21,
+      "repaired": 1,
+      "repair_rounds": 1,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 2.64
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "input_tokens": 3818,
+    "output_tokens": 1491,
+    "cost_usd": 0.0,
+    "tool_calls": 8,
+    "seconds": 6.82
+  },
+  "draft": {
+    "headline": {
+      "text": "Brightfold Play is not currently at risk - usage is stable or growing, support tickets have fallen to zero, and the contract is active with auto-renewal.",
+      "citations": [
+        "calc:risk#8"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Risk signals",
+        "claims": [
+          {
+            "text": "The automated risk assessment returned a risk score of 0 and a low risk level.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "No negative risk signals such as budget cuts, competitive moves, or renewal objections are present in the data.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "The only data-quality issue is the lack of meeting notes, so relationship context is unknown.",
+            "citations": [
+              "calc:data_quality#9"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage is growing 13.6 % versus the same months last year, with recent monthly average 3622.7 thousand API calls and 90.6 % utilisation.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STATS_ARCHIVE usage is growing 14.5 % versus last year, with recent monthly average 165.3 thousand queries and utilisation above the included amount (103.3 %).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "ODDS_PRE usage is stable overall but down 3.0 % versus last year, with recent monthly average 362.0 thousand markets priced and 56.6 % utilisation.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "WIDGETS usage is stable, up 6.7 % versus last year, with recent monthly average 27.6 million impressions and 86.1 % utilisation.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "In the last 180 days there have been zero support tickets, down from three tickets in the prior 180-day window (-100 % change).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "No priority-1 or priority-2 tickets were opened in the recent window.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Customer satisfaction data is unavailable for the recent window, but the previous window had an average CSAT of 4.0 from one response.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "The current contract is active, runs from 2024-11-01 to 2027-10-31, and auto-renews unless notice is given by 2027-09-01.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "Annual recurring revenue (ARR) on the contract is \u20ac248,000.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "An open renewal opportunity (O-0017) in qualification stage proposes \u20ac258,000 ARR, a \u20ac10,000 increase (4 % higher) over the current ARR, with an expected close date of 2027-10-15.",
+            "citations": [
+              "calc:contract_status#2",
+              "calc:opportunities#6"
+            ]
+          },
+          {
+            "text": "The renewal mechanics are automatic, so no immediate action is required beyond a proactive conversation.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "There are no meeting notes on record, so recent interactions or strategic discussions are unknown.",
+            "citations": [
+              "calc:meeting_notes#5",
+              "calc:data_quality#9"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Are there any recent strategic discussions, budget reviews, or competitor considerations that are not captured in the system?",
+        "citations": [
+          "calc:data_quality#9"
+        ]
+      },
+      {
+        "text": "Is the client aware of the upcoming renewal notice deadline of 2027-09-01?",
+        "citations": [
+          "calc:contract_status#2"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Schedule an early renewal conversation with Brightfold Play before 2027-09-01 to confirm the proposed increase and address any hidden concerns.",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:opportunities#6"
+        ]
+      },
+      {
+        "text": "Monitor STATS_ARCHIVE utilisation to ensure overage does not exceed the projected \u20ac2,850 in the next 12 months.",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      },
+      {
+        "text": "Add a meeting note after the next client call to fill the relationship-context gap.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ]
+      },
+      {
+        "text": "Review CSAT collection processes to obtain recent satisfaction data.",
+        "citations": [
+          "calc:support_summary#4"
+        ]
+      }
+    ]
+  }
+}

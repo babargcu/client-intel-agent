@@ -1,0 +1,585 @@
+{
+  "request": {
+    "client": "Brightfold Play",
+    "trigger": "meeting_prep",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Brightfold Play",
+    "matches": [
+      {
+        "client_id": "C023",
+        "client_name": "Brightfold Play",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "meeting_prep",
+    "question": "I am meeting the client soon. What do I need to know?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_opportunities",
+      "get_meeting_notes",
+      "check_note_conflicts",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Relationship context",
+      "Contract and renewal position",
+      "Usage trends",
+      "Support health",
+      "Open opportunities"
+    ],
+    "emphasis": "Lead with what changed recently and what was promised in past meetings. Surface anything the client may raise (incidents, open tickets) and any contradiction between notes and data as questions to clarify in the meeting.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 24,
+    "passed_first_pass": 22,
+    "repaired": 2,
+    "repair_rounds": 1,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Brightfold Play - active renewal contract, usage largely within limits, support tickets down to zero, renewal opportunity in qualification.",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:usage_trend#3",
+          "calc:support_summary#4",
+          "calc:opportunities#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "Brightfold Play has been a customer since 2022-11-01, now four years with Aster Vale.",
+        "citations": [
+          "calc:client_profile#1"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "The account is owned by Elif Aydin and is classified in the Core tier.",
+        "citations": [
+          "calc:client_profile#1"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "No meeting notes are on file, so recent conversation details are unknown.",
+        "citations": [
+          "calc:note_conflicts#7",
+          "calc:data_quality#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "The current contract (K-0040) is a renewal, active from 2024-11-01 to 2027-10-31 with an ARR of 248,000 euros.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "The contract auto-renews unless notice is given by 2027-09-01; notice period is 60 days.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "A renewal opportunity (O-0017) is in Qualification with a proposed ARR of 258,000 euros, a 4.0 % increase over the current ARR.",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:opportunities#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "The next step for the renewal is an early renewal conversation, expected to close around 2027-10-15.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "LIVE_DATA usage averaged 3,622.7 API calls (thousands) per month in the recent window, at 90.6 % of the included 4,000 units.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "ODDS_PRE usage averaged 362.0 markets priced (thousands) per month, at 56.6 % of the included 640 units.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "STATS_ARCHIVE usage averaged 165.3 queries (thousands) per month, at 103.3 % of the included 160 units, with five months of over-usage in the past year and an estimated overage cost of 2,850 euros.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[3]",
+        "text": "WIDGETS usage averaged 27.6 million impressions per month, at 86.1 % of the included 32 million.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[4]",
+        "text": "Overall, usage trends are growing for LIVE_DATA and STATS_ARCHIVE, stable for ODDS_PRE and WIDGETS, compared with the same months last year.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "In the last 180 days there have been zero support tickets, down from three in the prior period.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "No P1/P2 tickets were logged in the current window; the previous window had two high-priority tickets.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "Customer satisfaction data is unavailable for the current window; the previous window had an average CSAT of 4.0 from one response.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "The only open opportunity is the renewal (O-0017) in Qualification with an amount of 258,000 euros.",
+        "citations": [
+          "calc:opportunities#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "There are no open non-renewal pipeline opportunities at this time.",
+        "citations": [
+          "calc:opportunities#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Are there any recent informal discussions or notes not captured in the system that could affect the renewal conversation?",
+        "citations": [
+          "calc:data_quality#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "Should we address the slight over-usage and estimated overage cost for STATS_ARCHIVE before renewal?",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Schedule the early renewal conversation with Brightfold Play before 2027-09-01; owner: Elif Aydin.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Prepare a usage review deck highlighting STATS_ARCHIVE over-usage and potential cost mitigation; owner: Data Analyst.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Confirm with the client if any recent meetings or notes exist that were not logged; owner: Elif Aydin, due before the renewal call.",
+        "citations": [
+          "calc:data_quality#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[3]",
+        "text": "Verify CSAT collection process to obtain current satisfaction scores; owner: Support Lead.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_opportunities",
+        "get_meeting_notes",
+        "check_note_conflicts",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.016,
+      "source_rows": 6
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.118,
+      "source_rows": 43
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.022,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#5",
+      "seconds": 0.022,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#6",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.123,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#8",
+      "seconds": 0.087,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 1.88,
+      "input_tokens": 2549,
+      "output_tokens": 1339,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 1.88
+    },
+    {
+      "kind": "llm",
+      "step": "repair",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 0.49,
+      "input_tokens": 1204,
+      "output_tokens": 263,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 24,
+      "passed_first_pass": 22,
+      "repaired": 2,
+      "repair_rounds": 1,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 2.65
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "input_tokens": 3753,
+    "output_tokens": 1602,
+    "cost_usd": 0.0,
+    "tool_calls": 7,
+    "seconds": 6.9
+  },
+  "draft": {
+    "headline": {
+      "text": "Brightfold Play - active renewal contract, usage largely within limits, support tickets down to zero, renewal opportunity in qualification.",
+      "citations": [
+        "calc:contract_status#2",
+        "calc:usage_trend#3",
+        "calc:support_summary#4",
+        "calc:opportunities#5"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "Brightfold Play has been a customer since 2022-11-01, now four years with Aster Vale.",
+            "citations": [
+              "calc:client_profile#1"
+            ]
+          },
+          {
+            "text": "The account is owned by Elif Aydin and is classified in the Core tier.",
+            "citations": [
+              "calc:client_profile#1"
+            ]
+          },
+          {
+            "text": "No meeting notes are on file, so recent conversation details are unknown.",
+            "citations": [
+              "calc:note_conflicts#7",
+              "calc:data_quality#8"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "The current contract (K-0040) is a renewal, active from 2024-11-01 to 2027-10-31 with an ARR of 248,000 euros.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "The contract auto-renews unless notice is given by 2027-09-01; notice period is 60 days.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "A renewal opportunity (O-0017) is in Qualification with a proposed ARR of 258,000 euros, a 4.0 % increase over the current ARR.",
+            "citations": [
+              "calc:contract_status#2",
+              "calc:opportunities#5"
+            ]
+          },
+          {
+            "text": "The next step for the renewal is an early renewal conversation, expected to close around 2027-10-15.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage averaged 3,622.7 API calls (thousands) per month in the recent window, at 90.6 % of the included 4,000 units.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "ODDS_PRE usage averaged 362.0 markets priced (thousands) per month, at 56.6 % of the included 640 units.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STATS_ARCHIVE usage averaged 165.3 queries (thousands) per month, at 103.3 % of the included 160 units, with five months of over-usage in the past year and an estimated overage cost of 2,850 euros.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "WIDGETS usage averaged 27.6 million impressions per month, at 86.1 % of the included 32 million.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "Overall, usage trends are growing for LIVE_DATA and STATS_ARCHIVE, stable for ODDS_PRE and WIDGETS, compared with the same months last year.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "In the last 180 days there have been zero support tickets, down from three in the prior period.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "No P1/P2 tickets were logged in the current window; the previous window had two high-priority tickets.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Customer satisfaction data is unavailable for the current window; the previous window had an average CSAT of 4.0 from one response.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Open opportunities",
+        "claims": [
+          {
+            "text": "The only open opportunity is the renewal (O-0017) in Qualification with an amount of 258,000 euros.",
+            "citations": [
+              "calc:opportunities#5"
+            ]
+          },
+          {
+            "text": "There are no open non-renewal pipeline opportunities at this time.",
+            "citations": [
+              "calc:opportunities#5"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Are there any recent informal discussions or notes not captured in the system that could affect the renewal conversation?",
+        "citations": [
+          "calc:data_quality#8"
+        ]
+      },
+      {
+        "text": "Should we address the slight over-usage and estimated overage cost for STATS_ARCHIVE before renewal?",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Schedule the early renewal conversation with Brightfold Play before 2027-09-01; owner: Elif Aydin.",
+        "citations": [
+          "calc:contract_status#2"
+        ]
+      },
+      {
+        "text": "Prepare a usage review deck highlighting STATS_ARCHIVE over-usage and potential cost mitigation; owner: Data Analyst.",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      },
+      {
+        "text": "Confirm with the client if any recent meetings or notes exist that were not logged; owner: Elif Aydin, due before the renewal call.",
+        "citations": [
+          "calc:data_quality#8"
+        ]
+      },
+      {
+        "text": "Verify CSAT collection process to obtain current satisfaction scores; owner: Support Lead.",
+        "citations": [
+          "calc:support_summary#4"
+        ]
+      }
+    ]
+  }
+}

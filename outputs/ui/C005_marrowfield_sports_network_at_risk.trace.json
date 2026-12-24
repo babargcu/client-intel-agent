@@ -1,0 +1,675 @@
+{
+  "request": {
+    "client": "Marrowfield Sports Network",
+    "trigger": "at_risk",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Marrowfield Sports Network",
+    "matches": [
+      {
+        "client_id": "C005",
+        "client_name": "Marrowfield Sports Network",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "at_risk",
+    "question": "Is this account at risk, why, and what should I do?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_meeting_notes",
+      "get_opportunities",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Risk signals",
+      "Usage trends",
+      "Support health",
+      "Contract and renewal position",
+      "Relationship context"
+    ],
+    "emphasis": "Lead with a plain risk verdict and the strongest evidence for it: declining usage vs last year, support escalations, competitive or budget signals in notes, renewal deadlines, proposed ARR cuts. Also say what is NOT a risk, so the rep can calibrate.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 28,
+    "passed_first_pass": 18,
+    "repaired": 4,
+    "repair_rounds": 1,
+    "removed": 6,
+    "flagged": 0,
+    "removed_claims": [
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Both tickets this period were priority 3 feature-request tickets; no P1 or P2 tickets were logged.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": false,
+        "problems": [
+          "miscited number 3"
+        ]
+      },
+      {
+        "path": "sections[5].claims[0]",
+        "text": "Usage grew to 987,654 units last quarter.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": false,
+        "problems": [
+          "dropped by repair step (could not be supported)",
+          "unsupported number 987654"
+        ]
+      },
+      {
+        "path": "sections[5].claims[1]",
+        "text": "Satisfaction improved this quarter.",
+        "citations": [
+          "calc:made_up_tool#99"
+        ],
+        "ok": false,
+        "problems": [
+          "dropped by repair step (could not be supported)",
+          "unknown citation(s): calc:made_up_tool#99"
+        ]
+      },
+      {
+        "path": "sections[5].claims[2]",
+        "text": "The client plans to double its spend next year.",
+        "citations": [],
+        "ok": false,
+        "problems": [
+          "dropped by repair step (could not be supported)",
+          "no citation"
+        ]
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Review the contract renewal terms before the auto-renewal date to ensure no hidden objections; schedule a renewal health check call within the next 7 days.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": false,
+        "problems": [
+          "dropped by repair step (could not be supported)",
+          "miscited number 7"
+        ]
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Monitor the upcoming usage windows for any spikes, especially for Widgets where overage was observed, and alert the client if utilisation exceeds 100 %.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": false,
+        "problems": [
+          "dropped by repair step (could not be supported)",
+          "unsupported number 100"
+        ]
+      }
+    ],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Marrowfield Sports Network is currently low risk; the contract will auto-renew in 29 days with no major usage declines or support issues.",
+        "citations": [
+          "calc:risk#8",
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "Risk score is 1 and risk level is low according to the risk assessment tool.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "The only risk signal is the upcoming renewal deadline in 29 days.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "No ARR reduction was proposed; ARR increased by fifteen thousand euros at the last renewal.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "LIVE_DATA usage is stable with a 6.8 % increase versus the same months last year.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "STATS_ARCHIVE usage is stable with a 5.9 % decline versus the same months last year.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "STREAM usage is stable with a 3.9 % increase versus the same months last year.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "WIDGETS usage is stable with a 5.5 % increase versus the same months last year, but two months over the included units generated an estimated overage of five hundred ten euros.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "Support tickets fell from six in the prior 180-day window to two in the current window, a 66.7 % decrease.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Average CSAT score this period is 4, slightly below the previous window\u2019s 4.3.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "Current contract runs from 2025-12-01 to 2026-11-30, ending in 29 days.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "The contract auto-renews for the same term unless notice is given by 2026-10-01, which has already passed.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "ARR for the current contract is three hundred sixty-three thousand euros, up fifteen thousand euros from the prior ARR of three hundred forty-eight thousand euros.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[3]",
+        "text": "No open renewal opportunities or pipeline value are recorded.",
+        "citations": [
+          "calc:opportunities#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "The account has been a customer since 2019-11-01, seven years with the vendor.",
+        "citations": [
+          "calc:client_profile#1"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "The most recent meeting on 2026-05-20 noted a missing March usage statement, which was escalated to support.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[2]",
+        "text": "Widgets are reported as performing well on the client\u2019s website.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[5].claims[0]",
+        "text": "Annual contract value is EUR 363,000.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[5].claims[1]",
+        "text": "The contract ends on 2026-11-30.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Did the missing March usage statements get resolved, and could they affect the usage trend interpretation?",
+        "citations": [
+          "calc:meeting_notes#5",
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "Is there any indication from the client about budget constraints or a desire to renegotiate ARR despite the auto-renewal clause?",
+        "citations": [
+          "calc:client_profile#1"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Grace Okafor to confirm with the client that the March usage statements have been delivered and verify the data completeness.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove",
+    "redteam": {
+      "injected": 5,
+      "detected": 5,
+      "repaired": 2,
+      "removed": 3,
+      "faults": [
+        "invented number",
+        "citation that does not exist",
+        "no citation",
+        "real number cited to the wrong source",
+        "wrong date"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_meeting_notes",
+        "get_opportunities",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.033,
+      "source_rows": 6
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.256,
+      "source_rows": 41
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.034,
+      "source_rows": 8
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#5",
+      "seconds": 0.0,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#6",
+      "seconds": 0.051,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.167,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#8",
+      "seconds": 0.195,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#9",
+      "seconds": 0.2,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 1.91,
+      "input_tokens": 2900,
+      "output_tokens": 1166,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 1.91
+    },
+    {
+      "kind": "step",
+      "step": "redteam_inject",
+      "seconds": 0.0,
+      "faults": [
+        "invented number",
+        "citation that does not exist",
+        "no citation",
+        "real number cited to the wrong source",
+        "wrong date"
+      ]
+    },
+    {
+      "kind": "llm",
+      "step": "repair",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 1.58,
+      "input_tokens": 2521,
+      "output_tokens": 1110,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 28,
+      "passed_first_pass": 18,
+      "repaired": 4,
+      "repair_rounds": 1,
+      "removed": 6,
+      "flagged": 0,
+      "policy": "remove",
+      "redteam": {
+        "injected": 5,
+        "detected": 5,
+        "repaired": 2,
+        "removed": 3,
+        "faults": [
+          "invented number",
+          "citation that does not exist",
+          "no citation",
+          "real number cited to the wrong source",
+          "wrong date"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 4.21
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "input_tokens": 5421,
+    "output_tokens": 2276,
+    "cost_usd": 0.0,
+    "tool_calls": 8,
+    "seconds": 9.61
+  },
+  "draft": {
+    "headline": {
+      "text": "Marrowfield Sports Network is currently low risk; the contract will auto-renew in 29 days with no major usage declines or support issues.",
+      "citations": [
+        "calc:risk#8",
+        "calc:contract_status#2"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Risk signals",
+        "claims": [
+          {
+            "text": "Risk score is 1 and risk level is low according to the risk assessment tool.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "The only risk signal is the upcoming renewal deadline in 29 days.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "No ARR reduction was proposed; ARR increased by fifteen thousand euros at the last renewal.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage is stable with a 6.8 % increase versus the same months last year.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STATS_ARCHIVE usage is stable with a 5.9 % decline versus the same months last year.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STREAM usage is stable with a 3.9 % increase versus the same months last year.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "WIDGETS usage is stable with a 5.5 % increase versus the same months last year, but two months over the included units generated an estimated overage of five hundred ten euros.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "Support tickets fell from six in the prior 180-day window to two in the current window, a 66.7 % decrease.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Average CSAT score this period is 4, slightly below the previous window\u2019s 4.3.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Current contract runs from 2025-12-01 to 2026-11-30, ending in 29 days.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "The contract auto-renews for the same term unless notice is given by 2026-10-01, which has already passed.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "ARR for the current contract is three hundred sixty-three thousand euros, up fifteen thousand euros from the prior ARR of three hundred forty-eight thousand euros.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "No open renewal opportunities or pipeline value are recorded.",
+            "citations": [
+              "calc:opportunities#6"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "The account has been a customer since 2019-11-01, seven years with the vendor.",
+            "citations": [
+              "calc:client_profile#1"
+            ]
+          },
+          {
+            "text": "The most recent meeting on 2026-05-20 noted a missing March usage statement, which was escalated to support.",
+            "citations": [
+              "calc:meeting_notes#5"
+            ]
+          },
+          {
+            "text": "Widgets are reported as performing well on the client\u2019s website.",
+            "citations": [
+              "calc:meeting_notes#5"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Red-team test claims (should all be removed)",
+        "claims": [
+          {
+            "text": "Annual contract value is EUR 363,000.",
+            "citations": [
+              "calc:contract_status#2"
+            ],
+            "_fault": "real number cited to the wrong source",
+            "_injected": true
+          },
+          {
+            "text": "The contract ends on 2026-11-30.",
+            "citations": [
+              "calc:contract_status#2"
+            ],
+            "_fault": "wrong date",
+            "_injected": true
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Did the missing March usage statements get resolved, and could they affect the usage trend interpretation?",
+        "citations": [
+          "calc:meeting_notes#5",
+          "calc:data_quality#9"
+        ]
+      },
+      {
+        "text": "Is there any indication from the client about budget constraints or a desire to renegotiate ARR despite the auto-renewal clause?",
+        "citations": [
+          "calc:client_profile#1"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Grace Okafor to confirm with the client that the March usage statements have been delivered and verify the data completeness.",
+        "citations": [
+          "calc:meeting_notes#5"
+        ]
+      }
+    ]
+  }
+}

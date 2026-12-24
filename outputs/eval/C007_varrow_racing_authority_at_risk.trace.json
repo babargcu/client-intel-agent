@@ -1,0 +1,469 @@
+{
+  "request": {
+    "client": "C007",
+    "trigger": "at_risk",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "C007",
+    "matches": [
+      {
+        "client_id": "C007",
+        "client_name": "Varrow Racing Authority",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "at_risk",
+    "question": "Is this account at risk, why, and what should I do?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_meeting_notes",
+      "get_opportunities",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Risk signals",
+      "Usage trends",
+      "Support health",
+      "Contract and renewal position",
+      "Relationship context"
+    ],
+    "emphasis": "Lead with a plain risk verdict and the strongest evidence for it: declining usage vs last year, support escalations, competitive or budget signals in notes, renewal deadlines, proposed ARR cuts. Also say what is NOT a risk, so the rep can calibrate.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "template",
+  "verification": {
+    "claims_checked": 17,
+    "passed_first_pass": 17,
+    "repaired": 0,
+    "repair_rounds": 0,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Varrow Racing Authority: medium risk (score 3). Strongest signals: no signed contract in force.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "Risk level medium (score 3; high if score >= 6, medium if >= 3, else low; points per signal shown).",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "No contract in force: no signed contract in force.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "LIVE_DATA: growing; +16.9% vs same months last year (2026-08 to 2026-10); +24.8% vs the previous 3 months; not on the contract in force.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "INTEGRITY: stable; -6.0% vs same months last year (2026-08 to 2026-10); +17.6% vs the previous 3 months; not on the contract in force.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "STATS_ARCHIVE: stable; +3.4% vs same months last year (2026-08 to 2026-10); +20.2% vs the previous 3 months; not on the contract in force.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "INTEGRITY exceeded included volume in 1 of the last 12 months.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "1 tickets in the last 180 days vs 3 in the previous 180; 0 were P1/P2 (previously 0).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Main categories: Access (1).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "Average CSAT 4.0 from 1 responses (previous window 4.5).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "No signed contract is in force: K-0011 ended 2026-09-30 (ARR EUR 189,000).",
+        "citations": [
+          "calc:contract_status#2",
+          "contracts:K-0011"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "K-0045 (2026-10-01 to 2028-09-30, ARR EUR 200,000) is awaiting signature and is not in force.",
+        "citations": [
+          "calc:contract_status#2",
+          "contracts:K-0045"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "Renewal opportunity O-0005 (Negotiation) proposes ARR EUR 200,000, +5.8% vs last signed contract ARR. Next step: Legal review of data-rights clause.",
+        "citations": [
+          "calc:contract_status#2",
+          "opp:O-0005"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "Renewal negotiation on 2026-09-10 (Tomas Ferreira): Renewal terms agreed commercially; their legal team is reviewing the data-rights clause. They want service to continue without interruption after 30 September while legal review completes.",
+        "citations": [
+          "calc:meeting_notes#5",
+          "note:N-009"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Data check: INTEGRITY: usage recorded in 2026-10 with no included volume, i.e. no signed contract covered those months. Can you confirm with the client or billing?",
+        "citations": [
+          "calc:data_quality#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Get K-0045 signed; service is running without a signed contract.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Update O-0005 in the CRM: expected close 2026-09-30 has passed.",
+        "citations": [
+          "calc:opportunities#6",
+          "opp:O-0005"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_meeting_notes",
+        "get_opportunities",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.0,
+      "source_rows": 9
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.031,
+      "source_rows": 28
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.0,
+      "source_rows": 4
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#5",
+      "seconds": 0.0,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#6",
+      "seconds": 0.0,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.038,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#8",
+      "seconds": 0.069,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#9",
+      "seconds": 0.031,
+      "source_rows": 1
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "template",
+      "seconds": 0.0
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 17,
+      "passed_first_pass": 17,
+      "repaired": 0,
+      "repair_rounds": 0,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 0.26
+    }
+  ],
+  "totals": {
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "tool_calls": 8,
+    "seconds": 0.26
+  },
+  "draft": {
+    "headline": {
+      "text": "Varrow Racing Authority: medium risk (score 3). Strongest signals: no signed contract in force.",
+      "citations": [
+        "calc:risk#8"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Risk signals",
+        "claims": [
+          {
+            "text": "Risk level medium (score 3; high if score >= 6, medium if >= 3, else low; points per signal shown).",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "No contract in force: no signed contract in force.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA: growing; +16.9% vs same months last year (2026-08 to 2026-10); +24.8% vs the previous 3 months; not on the contract in force.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "INTEGRITY: stable; -6.0% vs same months last year (2026-08 to 2026-10); +17.6% vs the previous 3 months; not on the contract in force.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STATS_ARCHIVE: stable; +3.4% vs same months last year (2026-08 to 2026-10); +20.2% vs the previous 3 months; not on the contract in force.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "INTEGRITY exceeded included volume in 1 of the last 12 months.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "1 tickets in the last 180 days vs 3 in the previous 180; 0 were P1/P2 (previously 0).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Main categories: Access (1).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Average CSAT 4.0 from 1 responses (previous window 4.5).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "No signed contract is in force: K-0011 ended 2026-09-30 (ARR EUR 189,000).",
+            "citations": [
+              "calc:contract_status#2",
+              "contracts:K-0011"
+            ]
+          },
+          {
+            "text": "K-0045 (2026-10-01 to 2028-09-30, ARR EUR 200,000) is awaiting signature and is not in force.",
+            "citations": [
+              "calc:contract_status#2",
+              "contracts:K-0045"
+            ]
+          },
+          {
+            "text": "Renewal opportunity O-0005 (Negotiation) proposes ARR EUR 200,000, +5.8% vs last signed contract ARR. Next step: Legal review of data-rights clause.",
+            "citations": [
+              "calc:contract_status#2",
+              "opp:O-0005"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "Renewal negotiation on 2026-09-10 (Tomas Ferreira): Renewal terms agreed commercially; their legal team is reviewing the data-rights clause. They want service to continue without interruption after 30 September while legal review completes.",
+            "citations": [
+              "calc:meeting_notes#5",
+              "note:N-009"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Data check: INTEGRITY: usage recorded in 2026-10 with no included volume, i.e. no signed contract covered those months. Can you confirm with the client or billing?",
+        "citations": [
+          "calc:data_quality#9"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Get K-0045 signed; service is running without a signed contract.",
+        "citations": [
+          "calc:contract_status#2"
+        ]
+      },
+      {
+        "text": "Update O-0005 in the CRM: expected close 2026-09-30 has passed.",
+        "citations": [
+          "calc:opportunities#6",
+          "opp:O-0005"
+        ]
+      }
+    ]
+  }
+}

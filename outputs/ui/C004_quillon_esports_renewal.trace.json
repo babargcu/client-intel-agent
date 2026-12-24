@@ -1,0 +1,599 @@
+{
+  "request": {
+    "client": "Quillon Esports",
+    "trigger": "renewal",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Quillon Esports",
+    "matches": [
+      {
+        "client_id": "C004",
+        "client_name": "Quillon Esports",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "renewal",
+    "question": "The contract is coming up for renewal. What is the position and what should I propose?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_opportunities",
+      "get_meeting_notes",
+      "get_whitespace",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Contract and renewal position",
+      "Usage trends",
+      "Support health",
+      "Relationship context",
+      "Growth options"
+    ],
+    "emphasis": "Lead with renewal dates, notice deadline, auto-renew mechanics and the ARR on the table. Use usage and utilisation to justify the proposal (more volume, right-sizing). Flag risks that could derail the renewal.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 24,
+    "passed_first_pass": 20,
+    "repaired": 4,
+    "repair_rounds": 1,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Quillon Esports' LIVE_DATA contract renews automatically on 2027-08-31; notice must be given by 2027-08-01 to avoid auto-renewal at EUR 48,000 ARR.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "Current contract (ID K-0006) runs from 2026-09-01 to 2027-08-31 with a 12-month term.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "The contract is set to auto-renew for the same term unless notice is sent by 2027-08-01.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "Annual recurring revenue (ARR) is EUR 48,000.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[3]",
+        "text": "Notice period is 30 days; today (2026-11-01) the notice deadline is 273 days away.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "LIVE_DATA usage is measured in API calls (thousands) and has only two months of recorded data (2026-08 to 2026-10).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "No overage was recorded in the last 12 months; estimated overage EUR is 0.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "Trend label is \"unknown\" due to short history.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "No support tickets have been logged in the past 180 days.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Average CSAT score is unavailable (no responses).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "Client has been a customer since 2026-09-01 (0.2 years).",
+        "citations": [
+          "client:C004"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "No meeting notes are on file, so recent dialogue is unknown.",
+        "citations": [
+          "calc:meeting_notes#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "Account owner is Elif Aydin.",
+        "citations": [
+          "client:C004"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[3]",
+        "text": "Risk assessment scores the renewal risk as low.",
+        "citations": [
+          "calc:risk#9"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "Potential upsell: Match Visualisation Widgets (list price EUR 30,000) with strong fit and 100% peer adoption in the Fantasy & Gaming segment.",
+        "citations": [
+          "product:WIDGETS"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "Potential upsell: Historical Stats Archive (list price EUR 20,000) with strong fit and 100% peer adoption.",
+        "citations": [
+          "product:STATS_ARCHIVE"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[2]",
+        "text": "No open renewal opportunities are currently logged.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[3]",
+        "text": "Last closed deal (O-0004) was a new-business win for LIVE_DATA at EUR 48,000.",
+        "citations": [
+          "opp:O-0004"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Given the short usage history, should we request additional usage data before proposing a volume increase?",
+        "citations": [
+          "calc:usage_trend#3",
+          "calc:data_quality#10"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "Are there any informal discussions or notes not captured in the system that could inform the renewal approach?",
+        "citations": [
+          "calc:meeting_notes#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Confirm with Elif Aydin whether the client intends to keep the same product mix or is interested in the Widgets or Stats Archive upsell.",
+        "citations": [
+          "product:WIDGETS",
+          "product:STATS_ARCHIVE"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Send a renewal reminder email to ensure notice deadline is met if the client wishes to change terms.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Request the client\u2019s detailed usage logs for the past 3 months to validate the \"unknown\" trend; assign to data analyst.",
+        "citations": [
+          "calc:usage_trend#3",
+          "calc:data_quality#10"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[3]",
+        "text": "Document any upcoming meetings or calls in the CRM to fill the current note gap; assign to account owner.",
+        "citations": [
+          "calc:meeting_notes#6"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_opportunities",
+        "get_meeting_notes",
+        "get_whitespace",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.0,
+      "source_rows": 2
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.031,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#5",
+      "seconds": 0.0,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#6",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "get_whitespace",
+      "call_id": "whitespace#7",
+      "seconds": 0.069,
+      "source_rows": 8
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#8",
+      "seconds": 0.038,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#9",
+      "seconds": 0.053,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#10",
+      "seconds": 0.084,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 1.97,
+      "input_tokens": 2357,
+      "output_tokens": 1424,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 1.97
+    },
+    {
+      "kind": "llm",
+      "step": "repair",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 1.18,
+      "input_tokens": 1698,
+      "output_tokens": 647,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 24,
+      "passed_first_pass": 20,
+      "repaired": 4,
+      "repair_rounds": 1,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 3.34
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "input_tokens": 4055,
+    "output_tokens": 2071,
+    "cost_usd": 0.0,
+    "tool_calls": 9,
+    "seconds": 8.46
+  },
+  "draft": {
+    "headline": {
+      "text": "Quillon Esports' LIVE_DATA contract renews automatically on 2027-08-31; notice must be given by 2027-08-01 to avoid auto-renewal at EUR 48,000 ARR.",
+      "citations": [
+        "contracts:K-0006"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Current contract (ID K-0006) runs from 2026-09-01 to 2027-08-31 with a 12-month term.",
+            "citations": [
+              "contracts:K-0006"
+            ]
+          },
+          {
+            "text": "The contract is set to auto-renew for the same term unless notice is sent by 2027-08-01.",
+            "citations": [
+              "contracts:K-0006"
+            ]
+          },
+          {
+            "text": "Annual recurring revenue (ARR) is EUR 48,000.",
+            "citations": [
+              "contracts:K-0006"
+            ]
+          },
+          {
+            "text": "Notice period is 30 days; today (2026-11-01) the notice deadline is 273 days away.",
+            "citations": [
+              "contracts:K-0006"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage is measured in API calls (thousands) and has only two months of recorded data (2026-08 to 2026-10).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "No overage was recorded in the last 12 months; estimated overage EUR is 0.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "Trend label is \"unknown\" due to short history.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "No support tickets have been logged in the past 180 days.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Average CSAT score is unavailable (no responses).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "Client has been a customer since 2026-09-01 (0.2 years).",
+            "citations": [
+              "client:C004"
+            ]
+          },
+          {
+            "text": "No meeting notes are on file, so recent dialogue is unknown.",
+            "citations": [
+              "calc:meeting_notes#6"
+            ]
+          },
+          {
+            "text": "Account owner is Elif Aydin.",
+            "citations": [
+              "client:C004"
+            ]
+          },
+          {
+            "text": "Risk assessment scores the renewal risk as low.",
+            "citations": [
+              "calc:risk#9"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Growth options",
+        "claims": [
+          {
+            "text": "Potential upsell: Match Visualisation Widgets (list price EUR 30,000) with strong fit and 100% peer adoption in the Fantasy & Gaming segment.",
+            "citations": [
+              "product:WIDGETS"
+            ]
+          },
+          {
+            "text": "Potential upsell: Historical Stats Archive (list price EUR 20,000) with strong fit and 100% peer adoption.",
+            "citations": [
+              "product:STATS_ARCHIVE"
+            ]
+          },
+          {
+            "text": "No open renewal opportunities are currently logged.",
+            "citations": [
+              "contracts:K-0006"
+            ]
+          },
+          {
+            "text": "Last closed deal (O-0004) was a new-business win for LIVE_DATA at EUR 48,000.",
+            "citations": [
+              "opp:O-0004"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Given the short usage history, should we request additional usage data before proposing a volume increase?",
+        "citations": [
+          "calc:usage_trend#3",
+          "calc:data_quality#10"
+        ]
+      },
+      {
+        "text": "Are there any informal discussions or notes not captured in the system that could inform the renewal approach?",
+        "citations": [
+          "calc:meeting_notes#6"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Confirm with Elif Aydin whether the client intends to keep the same product mix or is interested in the Widgets or Stats Archive upsell.",
+        "citations": [
+          "product:WIDGETS",
+          "product:STATS_ARCHIVE"
+        ]
+      },
+      {
+        "text": "Send a renewal reminder email to ensure notice deadline is met if the client wishes to change terms.",
+        "citations": [
+          "contracts:K-0006"
+        ]
+      },
+      {
+        "text": "Request the client\u2019s detailed usage logs for the past 3 months to validate the \"unknown\" trend; assign to data analyst.",
+        "citations": [
+          "calc:usage_trend#3",
+          "calc:data_quality#10"
+        ]
+      },
+      {
+        "text": "Document any upcoming meetings or calls in the CRM to fill the current note gap; assign to account owner.",
+        "citations": [
+          "calc:meeting_notes#6"
+        ]
+      }
+    ]
+  }
+}

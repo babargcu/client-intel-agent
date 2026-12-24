@@ -1,0 +1,490 @@
+{
+  "request": {
+    "client": "Oakhurst Cricket Board",
+    "trigger": "renewal",
+    "rep_context": "Renewal proposal goes out this month."
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Oakhurst Cricket Board",
+    "matches": [
+      {
+        "client_id": "C011",
+        "client_name": "Oakhurst Cricket Board",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "renewal",
+    "question": "The contract is coming up for renewal. What is the position and what should I propose?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_opportunities",
+      "get_meeting_notes",
+      "get_whitespace",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Contract and renewal position",
+      "Usage trends",
+      "Support health",
+      "Relationship context",
+      "Growth options"
+    ],
+    "emphasis": "Lead with renewal dates, notice deadline, auto-renew mechanics and the ARR on the table. Use usage and utilisation to justify the proposal (more volume, right-sizing). Flag risks that could derail the renewal.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "template",
+  "verification": {
+    "claims_checked": 18,
+    "passed_first_pass": 18,
+    "repaired": 0,
+    "repair_rounds": 0,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Oakhurst Cricket Board (League/Federation, Core): contract K-0019 ends 2027-01-31 (91 days), notice deadline 2026-12-02, ARR EUR 164,500.",
+        "citations": [
+          "calc:contract_status#2",
+          "calc:client_profile#1"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "Contract K-0019 runs 2025-02-01 to 2027-01-31 (91 days left) at ARR EUR 164,500.",
+        "citations": [
+          "calc:contract_status#2",
+          "contracts:K-0019"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "Notice deadline is 2026-12-02 (60 days' notice). Does not auto-renew: ends on the end date unless a renewal is signed.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "At the last renewal ARR moved from EUR 158,000 to EUR 164,500 (+4.1%).",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[3]",
+        "text": "Products on the contract: STATS_ARCHIVE, STREAM, FAN_INSIGHTS, INTEGRITY.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[4]",
+        "text": "Renewal opportunity O-0010 (Proposal) proposes ARR EUR 172,500, +4.9% vs current contract ARR. Next step: Proposal includes added women's competition coverage.",
+        "citations": [
+          "calc:contract_status#2",
+          "opp:O-0010"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "STATS_ARCHIVE: stable; -8.7% vs same months last year (2026-08 to 2026-10); -17.2% vs the previous 3 months; running at 62.9% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "INTEGRITY: stable; -4.9% vs same months last year (2026-08 to 2026-10); -22.4% vs the previous 3 months; running at 64.4% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "FAN_INSIGHTS: stable; +2.1% vs same months last year (2026-08 to 2026-10); -2.0% vs the previous 3 months; running at 90.7% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "STREAM: stable; -1.0% vs same months last year (2026-08 to 2026-10); -19.6% vs the previous 3 months; running at 67.9% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "3 tickets in the last 180 days vs 3 in the previous 180; 1 were P1/P2 (previously 0).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Main categories: Data accuracy (2), Latency (1).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "No CSAT responses in the window, so satisfaction is unknown.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "Season review on 2026-08-05 (Maya Lindgren): Record summer season for streaming and fan dashboards. Keen to add the new women's competition to the renewal scope.",
+        "citations": [
+          "calc:meeting_notes#6",
+          "note:N-012"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "More volume on FAN_INSIGHTS: recent utilisation 90.7% of included volume, over the allowance in 0 of the last 12 months.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "No new product shows a strong or possible fit on current evidence.",
+        "citations": [
+          "calc:whitespace#7"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Agree the renewal position before the notice deadline 2026-12-02.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Offer a larger FAN_INSIGHTS allowance: running at 90.7% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_opportunities",
+        "get_meeting_notes",
+        "get_whitespace",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.006,
+      "source_rows": 7
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.064,
+      "source_rows": 40
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.03,
+      "source_rows": 6
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#5",
+      "seconds": 0.006,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#6",
+      "seconds": 0.0,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_whitespace",
+      "call_id": "whitespace#7",
+      "seconds": 0.155,
+      "source_rows": 5
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#8",
+      "seconds": 0.186,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#9",
+      "seconds": 0.186,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#10",
+      "seconds": 0.184,
+      "source_rows": 0
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "template",
+      "seconds": 0.0
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 18,
+      "passed_first_pass": 18,
+      "repaired": 0,
+      "repair_rounds": 0,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 0.52
+    }
+  ],
+  "totals": {
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0,
+    "tool_calls": 9,
+    "seconds": 0.52
+  },
+  "draft": {
+    "headline": {
+      "text": "Oakhurst Cricket Board (League/Federation, Core): contract K-0019 ends 2027-01-31 (91 days), notice deadline 2026-12-02, ARR EUR 164,500.",
+      "citations": [
+        "calc:contract_status#2",
+        "calc:client_profile#1"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Contract K-0019 runs 2025-02-01 to 2027-01-31 (91 days left) at ARR EUR 164,500.",
+            "citations": [
+              "calc:contract_status#2",
+              "contracts:K-0019"
+            ]
+          },
+          {
+            "text": "Notice deadline is 2026-12-02 (60 days' notice). Does not auto-renew: ends on the end date unless a renewal is signed.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "At the last renewal ARR moved from EUR 158,000 to EUR 164,500 (+4.1%).",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "Products on the contract: STATS_ARCHIVE, STREAM, FAN_INSIGHTS, INTEGRITY.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "Renewal opportunity O-0010 (Proposal) proposes ARR EUR 172,500, +4.9% vs current contract ARR. Next step: Proposal includes added women's competition coverage.",
+            "citations": [
+              "calc:contract_status#2",
+              "opp:O-0010"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "STATS_ARCHIVE: stable; -8.7% vs same months last year (2026-08 to 2026-10); -17.2% vs the previous 3 months; running at 62.9% of included volume.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "INTEGRITY: stable; -4.9% vs same months last year (2026-08 to 2026-10); -22.4% vs the previous 3 months; running at 64.4% of included volume.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "FAN_INSIGHTS: stable; +2.1% vs same months last year (2026-08 to 2026-10); -2.0% vs the previous 3 months; running at 90.7% of included volume.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STREAM: stable; -1.0% vs same months last year (2026-08 to 2026-10); -19.6% vs the previous 3 months; running at 67.9% of included volume.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "3 tickets in the last 180 days vs 3 in the previous 180; 1 were P1/P2 (previously 0).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Main categories: Data accuracy (2), Latency (1).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "No CSAT responses in the window, so satisfaction is unknown.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "Season review on 2026-08-05 (Maya Lindgren): Record summer season for streaming and fan dashboards. Keen to add the new women's competition to the renewal scope.",
+            "citations": [
+              "calc:meeting_notes#6",
+              "note:N-012"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Growth options",
+        "claims": [
+          {
+            "text": "More volume on FAN_INSIGHTS: recent utilisation 90.7% of included volume, over the allowance in 0 of the last 12 months.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "No new product shows a strong or possible fit on current evidence.",
+            "citations": [
+              "calc:whitespace#7"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [],
+    "next_steps": [
+      {
+        "text": "Agree the renewal position before the notice deadline 2026-12-02.",
+        "citations": [
+          "calc:contract_status#2"
+        ]
+      },
+      {
+        "text": "Offer a larger FAN_INSIGHTS allowance: running at 90.7% of included volume.",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      }
+    ]
+  }
+}

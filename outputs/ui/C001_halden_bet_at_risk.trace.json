@@ -1,0 +1,659 @@
+{
+  "request": {
+    "client": "Halden Bet",
+    "trigger": "at_risk",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Halden Bet",
+    "matches": [
+      {
+        "client_id": "C001",
+        "client_name": "Halden Bet",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "at_risk",
+    "question": "Is this account at risk, why, and what should I do?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_meeting_notes",
+      "get_opportunities",
+      "check_note_conflicts",
+      "assess_risk",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Risk signals",
+      "Usage trends",
+      "Support health",
+      "Contract and renewal position",
+      "Relationship context"
+    ],
+    "emphasis": "Lead with a plain risk verdict and the strongest evidence for it: declining usage vs last year, support escalations, competitive or budget signals in notes, renewal deadlines, proposed ARR cuts. Also say what is NOT a risk, so the rep can calibrate.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 29,
+    "passed_first_pass": 28,
+    "repaired": 0,
+    "repair_rounds": 1,
+    "removed": 1,
+    "flagged": 0,
+    "removed_claims": [
+      {
+        "path": "sections[3].claims[2]",
+        "text": "Renewal opportunity O-0001 is in Negotiation with a proposed ARR of 541,500 EUR, a 28.0% reduction versus the current ARR of 752,000 EUR.",
+        "citations": [
+          "opp:O-0001",
+          "calc:contract_status#2"
+        ],
+        "ok": false,
+        "problems": [
+          "misattributed number 752000 (not a figure for O-0001)"
+        ]
+      }
+    ],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Halden Bet is at high risk of churn.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "The risk model assigns a high risk level (score 16) driven by multiple strong signals.",
+        "citations": [
+          "calc:risk#8"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "Both LIVE_DATA and ODDS_LIVE usage are declining sharply (-36.3% and -40.0% versus the same months last year).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "Support escalations have risen: 8 P1/P2 tickets in the last 180 days versus 3 in the prior window.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[3]",
+        "text": "Customer satisfaction is low, with an average CSAT of 1.5 in the recent window.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[4]",
+        "text": "The renewal opportunity proposes a 28.0% reduction in ARR compared with the current contract.",
+        "citations": [
+          "opp:O-0001"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "LIVE_DATA usage average this quarter is 4,755.7 API calls (thousands) with 59.4% utilisation of the included 8,000 units.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "ODDS_LIVE usage average this quarter is 1,110.3 markets priced (thousands) with 57.8% utilisation of the included 1,920 units.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "ODDS_PRE usage remains stable with 1,092.0 markets priced (thousands) and 85.3% utilisation of the included 1,280 units.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[3]",
+        "text": "STREAM usage is stable at 533.7 streamed hours with 55.6% utilisation of the included 960 hours.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "Two high-priority tickets are still open (one P1 latency issue opened 2026-10-21, one P2 data accuracy issue opened 2026-10-12).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "Total tickets in the last 180 days increased 200% (9 tickets vs 3 in the previous period).",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "Average CSAT dropped from 3.7 to 1.5, indicating dissatisfaction.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "Current contract runs from 2025-02-01 to 2027-01-31, ending in 91 days.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "Notice deadline is 2026-12-02 (31 days away); no notice has been given yet.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[2]",
+        "text": "The contract auto-renews unless notice is given by the deadline.",
+        "citations": [
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "Meeting notes (2026-10-07) show the trading head is trialling another in-play odds supplier for two leagues.",
+        "citations": [
+          "note:N-003"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "Procurement expressed budget pressure and asked for pricing on a reduced in-play scope.",
+        "citations": [
+          "note:N-003"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[2]",
+        "text": "Earlier service call (2026-06-12) recorded a cooler tone, complaints about latency spikes, and a request for service credits.",
+        "citations": [
+          "note:N-002"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[3]",
+        "text": "Quarterly review (2025-11-20) was positive overall, but noted price increase concerns.",
+        "citations": [
+          "note:N-001"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "How serious is the budget pressure and is a reduced in-play scope acceptable to the business?",
+        "citations": [
+          "note:N-003"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "What is the status of the trial with the competing in-play odds supplier, and could it replace our ODDS_LIVE product?",
+        "citations": [
+          "note:N-003"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[2]",
+        "text": "Is the client willing to accept a lower ARR or do we need to propose added value to maintain current pricing?",
+        "citations": [
+          "opp:O-0001"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Maya to prepare detailed renewal options (including reduced in-play scope and pricing) before the notice deadline of 2026-12-02.",
+        "citations": [
+          "note:N-003",
+          "calc:contract_status#2"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Escalate the two open P1/P2 tickets to the engineering team for rapid resolution and communicate updates to the client.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Schedule a follow-up call with the head of trading to discuss the trial supplier and potential impact on ODDS_LIVE usage.",
+        "citations": [
+          "note:N-003"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[3]",
+        "text": "Present a usage-trend analysis to the client, highlighting the declines and proposing usage-based incentives.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[4]",
+        "text": "Review CSAT feedback to identify quick wins for improving support experience before renewal negotiations.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_meeting_notes",
+        "get_opportunities",
+        "check_note_conflicts",
+        "assess_risk",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.0,
+      "source_rows": 7
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.087,
+      "source_rows": 46
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.042,
+      "source_rows": 12
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#5",
+      "seconds": 0.002,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#6",
+      "seconds": 0.013,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.125,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "assess_risk",
+      "call_id": "risk#8",
+      "seconds": 0.137,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#9",
+      "seconds": 0.151,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 7.69,
+      "input_tokens": 3877,
+      "output_tokens": 1605,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 7.69
+    },
+    {
+      "kind": "llm",
+      "step": "repair",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 20.92,
+      "input_tokens": 1389,
+      "output_tokens": 430,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 29,
+      "passed_first_pass": 28,
+      "repaired": 0,
+      "repair_rounds": 1,
+      "removed": 1,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 29.49
+    }
+  ],
+  "totals": {
+    "llm_calls": 2,
+    "input_tokens": 5266,
+    "output_tokens": 2035,
+    "cost_usd": 0.0,
+    "tool_calls": 8,
+    "seconds": 65.79
+  },
+  "draft": {
+    "headline": {
+      "text": "Halden Bet is at high risk of churn.",
+      "citations": [
+        "calc:risk#8"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Risk signals",
+        "claims": [
+          {
+            "text": "The risk model assigns a high risk level (score 16) driven by multiple strong signals.",
+            "citations": [
+              "calc:risk#8"
+            ]
+          },
+          {
+            "text": "Both LIVE_DATA and ODDS_LIVE usage are declining sharply (-36.3% and -40.0% versus the same months last year).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "Support escalations have risen: 8 P1/P2 tickets in the last 180 days versus 3 in the prior window.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Customer satisfaction is low, with an average CSAT of 1.5 in the recent window.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "The renewal opportunity proposes a 28.0% reduction in ARR compared with the current contract.",
+            "citations": [
+              "opp:O-0001"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage average this quarter is 4,755.7 API calls (thousands) with 59.4% utilisation of the included 8,000 units.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "ODDS_LIVE usage average this quarter is 1,110.3 markets priced (thousands) with 57.8% utilisation of the included 1,920 units.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "ODDS_PRE usage remains stable with 1,092.0 markets priced (thousands) and 85.3% utilisation of the included 1,280 units.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "STREAM usage is stable at 533.7 streamed hours with 55.6% utilisation of the included 960 hours.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "Two high-priority tickets are still open (one P1 latency issue opened 2026-10-21, one P2 data accuracy issue opened 2026-10-12).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Total tickets in the last 180 days increased 200% (9 tickets vs 3 in the previous period).",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Average CSAT dropped from 3.7 to 1.5, indicating dissatisfaction.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Current contract runs from 2025-02-01 to 2027-01-31, ending in 91 days.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "Notice deadline is 2026-12-02 (31 days away); no notice has been given yet.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          },
+          {
+            "text": "The contract auto-renews unless notice is given by the deadline.",
+            "citations": [
+              "calc:contract_status#2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "Meeting notes (2026-10-07) show the trading head is trialling another in-play odds supplier for two leagues.",
+            "citations": [
+              "note:N-003"
+            ]
+          },
+          {
+            "text": "Procurement expressed budget pressure and asked for pricing on a reduced in-play scope.",
+            "citations": [
+              "note:N-003"
+            ]
+          },
+          {
+            "text": "Earlier service call (2026-06-12) recorded a cooler tone, complaints about latency spikes, and a request for service credits.",
+            "citations": [
+              "note:N-002"
+            ]
+          },
+          {
+            "text": "Quarterly review (2025-11-20) was positive overall, but noted price increase concerns.",
+            "citations": [
+              "note:N-001"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "How serious is the budget pressure and is a reduced in-play scope acceptable to the business?",
+        "citations": [
+          "note:N-003"
+        ]
+      },
+      {
+        "text": "What is the status of the trial with the competing in-play odds supplier, and could it replace our ODDS_LIVE product?",
+        "citations": [
+          "note:N-003"
+        ]
+      },
+      {
+        "text": "Is the client willing to accept a lower ARR or do we need to propose added value to maintain current pricing?",
+        "citations": [
+          "opp:O-0001"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Maya to prepare detailed renewal options (including reduced in-play scope and pricing) before the notice deadline of 2026-12-02.",
+        "citations": [
+          "note:N-003",
+          "calc:contract_status#2"
+        ]
+      },
+      {
+        "text": "Escalate the two open P1/P2 tickets to the engineering team for rapid resolution and communicate updates to the client.",
+        "citations": [
+          "calc:support_summary#4"
+        ]
+      },
+      {
+        "text": "Schedule a follow-up call with the head of trading to discuss the trial supplier and potential impact on ODDS_LIVE usage.",
+        "citations": [
+          "note:N-003"
+        ]
+      },
+      {
+        "text": "Present a usage-trend analysis to the client, highlighting the declines and proposing usage-based incentives.",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      },
+      {
+        "text": "Review CSAT feedback to identify quick wins for improving support experience before renewal negotiations.",
+        "citations": [
+          "calc:support_summary#4"
+        ]
+      }
+    ]
+  }
+}

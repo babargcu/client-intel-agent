@@ -1,0 +1,496 @@
+{
+  "request": {
+    "client": "Quillon Esports",
+    "trigger": "meeting_prep",
+    "rep_context": ""
+  },
+  "resolved": {
+    "status": "resolved",
+    "query": "Quillon Esports",
+    "matches": [
+      {
+        "client_id": "C004",
+        "client_name": "Quillon Esports",
+        "confidence": 1.0
+      }
+    ]
+  },
+  "plan": {
+    "trigger": "meeting_prep",
+    "question": "I am meeting the client soon. What do I need to know?",
+    "tools": [
+      "get_client_profile",
+      "get_contract_status",
+      "get_usage_trend",
+      "get_support_summary",
+      "get_opportunities",
+      "get_meeting_notes",
+      "check_note_conflicts",
+      "check_data_quality"
+    ],
+    "sections": [
+      "Relationship context",
+      "Contract and renewal position",
+      "Usage trends",
+      "Support health",
+      "Open opportunities"
+    ],
+    "emphasis": "Lead with what changed recently and what was promised in past meetings. Surface anything the client may raise (incidents, open tickets) and any contradiction between notes and data as questions to clarify in the meeting.",
+    "focus": [],
+    "planner": "config",
+    "rejected_tools": []
+  },
+  "writer": "llm (groq:openai/gpt-oss-120b)",
+  "verification": {
+    "claims_checked": 19,
+    "passed_first_pass": 19,
+    "repaired": 0,
+    "repair_rounds": 0,
+    "removed": 0,
+    "flagged": 0,
+    "removed_claims": [],
+    "flagged_claims": [],
+    "final_checks": [
+      {
+        "path": "headline",
+        "text": "Quillon Esports is a new Growth-tier customer on a 12-month LIVE_DATA contract starting 2026-09-01, with no usage overage and no support tickets to date.",
+        "citations": [
+          "client:C004",
+          "contracts:K-0006",
+          "calc:usage_trend#3",
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[0]",
+        "text": "The account is owned by Elif Aydin.",
+        "citations": [
+          "client:C004"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[1]",
+        "text": "The client has been a customer since 2026-09-01 (about 0.2 years).",
+        "citations": [
+          "client:C004"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[0].claims[2]",
+        "text": "No meeting notes are on file, so recent conversation history is unknown.",
+        "citations": [
+          "calc:meeting_notes#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[0]",
+        "text": "Current contract ID is K-0006, a new 12-month contract for LIVE_DATA with an ARR of forty-eight thousand euros.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[1]",
+        "text": "The contract started on 2026-09-01 and ends on 2027-08-31; auto-renewal is set for the same term unless notice is given by 2027-08-01.",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[1].claims[2]",
+        "text": "Notice period is thirty days; the deadline to give notice is 2027-08-01 (273 days from today).",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[0]",
+        "text": "LIVE_DATA usage is measured in API calls (thousands) and the client has two months of data (2026-08 to 2026-10).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[1]",
+        "text": "There is no overage in the last twelve months (0 units over, estimated overage \u20ac0).",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[2].claims[2]",
+        "text": "The usage trend label is \"unknown\" because there is insufficient history for a reliable year-on-year comparison.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[0]",
+        "text": "No support tickets have been opened in the past 180 days or in the client\u2019s entire history.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[3].claims[1]",
+        "text": "Average CSAT scores are not available because there have been no ticket interactions.",
+        "citations": [
+          "calc:support_summary#4"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[0]",
+        "text": "There are currently no open opportunities in the pipeline.",
+        "citations": [
+          "calc:opportunities#5"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "sections[4].claims[1]",
+        "text": "A previous new-business opportunity (O-0004) was closed won for \u20ac48,000 on 2026-08-20, which corresponds to the current contract value.",
+        "citations": [
+          "opp:O-0004"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[0]",
+        "text": "Are there any recent informal discussions or commitments that are not captured in the system?",
+        "citations": [
+          "calc:meeting_notes#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "questions_for_rep[1]",
+        "text": "The usage trend is marked \"unknown\" due to limited data; does the client have expectations about future usage that we should probe?",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[0]",
+        "text": "Schedule a check-in with Elif Aydin to confirm the client\u2019s usage expectations before the notice deadline (2027-08-01).",
+        "citations": [
+          "contracts:K-0006"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[1]",
+        "text": "Add a meeting note after the upcoming call to capture relationship context.",
+        "citations": [
+          "calc:meeting_notes#6"
+        ],
+        "ok": true,
+        "problems": []
+      },
+      {
+        "path": "next_steps[2]",
+        "text": "Monitor usage data as the third month (2026-11) becomes available to update the trend assessment.",
+        "citations": [
+          "calc:usage_trend#3"
+        ],
+        "ok": true,
+        "problems": []
+      }
+    ],
+    "policy": "remove"
+  },
+  "steps": [
+    {
+      "kind": "step",
+      "step": "resolve_client",
+      "seconds": 0.0,
+      "result": "resolved"
+    },
+    {
+      "kind": "step",
+      "step": "plan",
+      "seconds": 0.0,
+      "planner": "config",
+      "tools": [
+        "get_client_profile",
+        "get_contract_status",
+        "get_usage_trend",
+        "get_support_summary",
+        "get_opportunities",
+        "get_meeting_notes",
+        "check_note_conflicts",
+        "check_data_quality"
+      ],
+      "rejected_tools": []
+    },
+    {
+      "kind": "tool",
+      "step": "get_contract_status",
+      "call_id": "contract_status#2",
+      "seconds": 0.0,
+      "source_rows": 2
+    },
+    {
+      "kind": "tool",
+      "step": "get_usage_trend",
+      "call_id": "usage_trend#3",
+      "seconds": 0.048,
+      "source_rows": 3
+    },
+    {
+      "kind": "tool",
+      "step": "get_support_summary",
+      "call_id": "support_summary#4",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "get_opportunities",
+      "call_id": "opportunities#5",
+      "seconds": 0.016,
+      "source_rows": 1
+    },
+    {
+      "kind": "tool",
+      "step": "get_meeting_notes",
+      "call_id": "meeting_notes#6",
+      "seconds": 0.0,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_note_conflicts",
+      "call_id": "note_conflicts#7",
+      "seconds": 0.032,
+      "source_rows": 0
+    },
+    {
+      "kind": "tool",
+      "step": "check_data_quality",
+      "call_id": "data_quality#8",
+      "seconds": 0.05,
+      "source_rows": 0
+    },
+    {
+      "kind": "llm",
+      "step": "write",
+      "model": "groq:openai/gpt-oss-120b",
+      "seconds": 4.85,
+      "input_tokens": 1983,
+      "output_tokens": 1059,
+      "cost_usd": 0.0,
+      "stop_reason": "stop"
+    },
+    {
+      "kind": "step",
+      "step": "write",
+      "writer": "llm (groq:openai/gpt-oss-120b)",
+      "seconds": 4.85
+    },
+    {
+      "kind": "step",
+      "step": "verify",
+      "seconds": 0.0,
+      "claims_checked": 19,
+      "passed_first_pass": 19,
+      "repaired": 0,
+      "repair_rounds": 0,
+      "removed": 0,
+      "flagged": 0,
+      "policy": "remove"
+    },
+    {
+      "kind": "step",
+      "step": "total",
+      "seconds": 4.96
+    }
+  ],
+  "totals": {
+    "llm_calls": 1,
+    "input_tokens": 1983,
+    "output_tokens": 1059,
+    "cost_usd": 0.0,
+    "tool_calls": 7,
+    "seconds": 14.66
+  },
+  "draft": {
+    "headline": {
+      "text": "Quillon Esports is a new Growth-tier customer on a 12-month LIVE_DATA contract starting 2026-09-01, with no usage overage and no support tickets to date.",
+      "citations": [
+        "client:C004",
+        "contracts:K-0006",
+        "calc:usage_trend#3",
+        "calc:support_summary#4"
+      ]
+    },
+    "sections": [
+      {
+        "title": "Relationship context",
+        "claims": [
+          {
+            "text": "The account is owned by Elif Aydin.",
+            "citations": [
+              "client:C004"
+            ]
+          },
+          {
+            "text": "The client has been a customer since 2026-09-01 (about 0.2 years).",
+            "citations": [
+              "client:C004"
+            ]
+          },
+          {
+            "text": "No meeting notes are on file, so recent conversation history is unknown.",
+            "citations": [
+              "calc:meeting_notes#6"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Contract and renewal position",
+        "claims": [
+          {
+            "text": "Current contract ID is K-0006, a new 12-month contract for LIVE_DATA with an ARR of forty-eight thousand euros.",
+            "citations": [
+              "contracts:K-0006"
+            ]
+          },
+          {
+            "text": "The contract started on 2026-09-01 and ends on 2027-08-31; auto-renewal is set for the same term unless notice is given by 2027-08-01.",
+            "citations": [
+              "contracts:K-0006"
+            ]
+          },
+          {
+            "text": "Notice period is thirty days; the deadline to give notice is 2027-08-01 (273 days from today).",
+            "citations": [
+              "contracts:K-0006"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Usage trends",
+        "claims": [
+          {
+            "text": "LIVE_DATA usage is measured in API calls (thousands) and the client has two months of data (2026-08 to 2026-10).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "There is no overage in the last twelve months (0 units over, estimated overage \u20ac0).",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          },
+          {
+            "text": "The usage trend label is \"unknown\" because there is insufficient history for a reliable year-on-year comparison.",
+            "citations": [
+              "calc:usage_trend#3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Support health",
+        "claims": [
+          {
+            "text": "No support tickets have been opened in the past 180 days or in the client\u2019s entire history.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          },
+          {
+            "text": "Average CSAT scores are not available because there have been no ticket interactions.",
+            "citations": [
+              "calc:support_summary#4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Open opportunities",
+        "claims": [
+          {
+            "text": "There are currently no open opportunities in the pipeline.",
+            "citations": [
+              "calc:opportunities#5"
+            ]
+          },
+          {
+            "text": "A previous new-business opportunity (O-0004) was closed won for \u20ac48,000 on 2026-08-20, which corresponds to the current contract value.",
+            "citations": [
+              "opp:O-0004"
+            ]
+          }
+        ]
+      }
+    ],
+    "questions_for_rep": [
+      {
+        "text": "Are there any recent informal discussions or commitments that are not captured in the system?",
+        "citations": [
+          "calc:meeting_notes#6"
+        ]
+      },
+      {
+        "text": "The usage trend is marked \"unknown\" due to limited data; does the client have expectations about future usage that we should probe?",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "text": "Schedule a check-in with Elif Aydin to confirm the client\u2019s usage expectations before the notice deadline (2027-08-01).",
+        "citations": [
+          "contracts:K-0006"
+        ]
+      },
+      {
+        "text": "Add a meeting note after the upcoming call to capture relationship context.",
+        "citations": [
+          "calc:meeting_notes#6"
+        ]
+      },
+      {
+        "text": "Monitor usage data as the third month (2026-11) becomes available to update the trend assessment.",
+        "citations": [
+          "calc:usage_trend#3"
+        ]
+      }
+    ]
+  }
+}

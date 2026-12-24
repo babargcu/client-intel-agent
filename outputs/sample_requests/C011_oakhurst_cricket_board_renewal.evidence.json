@@ -1,0 +1,1147 @@
+[
+  {
+    "call_id": "client_profile#1",
+    "tool": "get_client_profile",
+    "inputs": {
+      "client_id": "C011"
+    },
+    "output": {
+      "client_id": "C011",
+      "client_name": "Oakhurst Cricket Board",
+      "segment": "League/Federation",
+      "country": "GB",
+      "account_owner": "Maya Lindgren",
+      "tier": "Core",
+      "customer_since": "2022-02-01",
+      "years_as_customer": 4.7
+    },
+    "source_ids": [
+      "client:C011"
+    ]
+  },
+  {
+    "call_id": "contract_status#2",
+    "tool": "get_contract_status",
+    "inputs": {
+      "client_id": "C011",
+      "as_of": "2026-11-01"
+    },
+    "output": {
+      "as_of": "2026-11-01",
+      "current_contract": {
+        "contract_id": "K-0019",
+        "contract_type": "renewal",
+        "status_label": "active",
+        "start_date": "2025-02-01",
+        "end_date": "2027-01-31",
+        "term_months": 24,
+        "auto_renew": false,
+        "notice_period_days": 60,
+        "arr_eur": 164500,
+        "signed_date": "2025-01-22",
+        "products": [
+          {
+            "product_id": "STATS_ARCHIVE",
+            "line_id": "L-00067",
+            "annual_fee_eur": 28000,
+            "included_units_monthly": 140,
+            "overage_rate_eur_per_unit": 50.0
+          },
+          {
+            "product_id": "STREAM",
+            "line_id": "L-00068",
+            "annual_fee_eur": 77000,
+            "included_units_monthly": 420,
+            "overage_rate_eur_per_unit": 55.0
+          },
+          {
+            "product_id": "FAN_INSIGHTS",
+            "line_id": "L-00069",
+            "annual_fee_eur": 24500,
+            "included_units_monthly": 18,
+            "overage_rate_eur_per_unit": 400.0
+          },
+          {
+            "product_id": "INTEGRITY",
+            "line_id": "L-00070",
+            "annual_fee_eur": 35000,
+            "included_units_monthly": 210,
+            "overage_rate_eur_per_unit": 30.0
+          }
+        ],
+        "days_to_end": 91,
+        "notice_deadline": "2026-12-02",
+        "days_to_notice_deadline": 31,
+        "notice_deadline_passed": false,
+        "renewal_mechanics": "Does not auto-renew: ends on the end date unless a renewal is signed.",
+        "previous_contract": {
+          "contract_id": "K-0018",
+          "arr_eur": 158000,
+          "end_date": "2025-01-31"
+        },
+        "arr_change_at_last_renewal_eur": 6500,
+        "arr_change_at_last_renewal_pct": 4.1
+      },
+      "pending_contracts": [],
+      "renewal_comparison_base": "current contract ARR",
+      "open_renewal_opportunities": [
+        {
+          "opp_id": "O-0010",
+          "stage": "Proposal",
+          "proposed_arr_eur": 172500,
+          "expected_close_date": "2027-01-15",
+          "next_step": "Proposal includes added women's competition coverage",
+          "change_vs_current_arr_eur": 8000,
+          "change_vs_current_arr_pct": 4.9
+        }
+      ],
+      "warnings": []
+    },
+    "source_ids": [
+      "contracts:K-0018",
+      "contracts:K-0019",
+      "line:L-00067",
+      "line:L-00068",
+      "line:L-00069",
+      "line:L-00070",
+      "opp:O-0010"
+    ]
+  },
+  {
+    "call_id": "usage_trend#3",
+    "tool": "get_usage_trend",
+    "inputs": {
+      "client_id": "C011",
+      "as_of": "2026-11-01"
+    },
+    "output": {
+      "as_of": "2026-11-01",
+      "last_complete_month": "2026-10",
+      "window_months": 3,
+      "overage_lookback_months": 12,
+      "products": [
+        {
+          "product_id": "FAN_INSIGHTS",
+          "usage_unit": "active dashboard users",
+          "held_on_current_contract": true,
+          "first_month": "2024-11",
+          "last_month": "2026-10",
+          "months_of_data": 24,
+          "recent_window": "2026-08 to 2026-10",
+          "recent_total": 49.0,
+          "recent_monthly_avg": 16.3,
+          "same_window_last_year_total": 48.0,
+          "previous_window_total": 50.0,
+          "change_vs_last_year_pct": 2.1,
+          "change_vs_previous_window_pct": -2.0,
+          "missing_months": [],
+          "monthly": [
+            {
+              "month": "2024-11",
+              "units_used": 15.0,
+              "included_units": 18.0,
+              "usage_id": "U-00815"
+            },
+            {
+              "month": "2024-12",
+              "units_used": 15.0,
+              "included_units": 18.0,
+              "usage_id": "U-00819"
+            },
+            {
+              "month": "2025-01",
+              "units_used": 15.0,
+              "included_units": 18.0,
+              "usage_id": "U-00823"
+            },
+            {
+              "month": "2025-02",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00827"
+            },
+            {
+              "month": "2025-03",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00831"
+            },
+            {
+              "month": "2025-04",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00835"
+            },
+            {
+              "month": "2025-05",
+              "units_used": 15.0,
+              "included_units": 18.0,
+              "usage_id": "U-00839"
+            },
+            {
+              "month": "2025-06",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00843"
+            },
+            {
+              "month": "2025-07",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00847"
+            },
+            {
+              "month": "2025-08",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00851"
+            },
+            {
+              "month": "2025-09",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00855"
+            },
+            {
+              "month": "2025-10",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00859"
+            },
+            {
+              "month": "2025-11",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00863"
+            },
+            {
+              "month": "2025-12",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00867"
+            },
+            {
+              "month": "2026-01",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00871"
+            },
+            {
+              "month": "2026-02",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00875"
+            },
+            {
+              "month": "2026-03",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00879"
+            },
+            {
+              "month": "2026-04",
+              "units_used": 17.0,
+              "included_units": 18.0,
+              "usage_id": "U-00883"
+            },
+            {
+              "month": "2026-05",
+              "units_used": 17.0,
+              "included_units": 18.0,
+              "usage_id": "U-00887"
+            },
+            {
+              "month": "2026-06",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00891"
+            },
+            {
+              "month": "2026-07",
+              "units_used": 17.0,
+              "included_units": 18.0,
+              "usage_id": "U-00895"
+            },
+            {
+              "month": "2026-08",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00899"
+            },
+            {
+              "month": "2026-09",
+              "units_used": 16.0,
+              "included_units": 18.0,
+              "usage_id": "U-00903"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 17.0,
+              "included_units": 18.0,
+              "usage_id": "U-00907"
+            }
+          ],
+          "trend": "stable",
+          "trend_basis": "vs same months last year",
+          "recent_utilisation_pct": 90.7,
+          "months_over_included_last_12": 0,
+          "months_over_included_list": [],
+          "estimated_overage_last_12_eur": 0,
+          "months_without_contract_volume": [],
+          "high_utilisation": true
+        },
+        {
+          "product_id": "INTEGRITY",
+          "usage_unit": "matches monitored",
+          "held_on_current_contract": true,
+          "first_month": "2024-11",
+          "last_month": "2026-10",
+          "months_of_data": 24,
+          "recent_window": "2026-08 to 2026-10",
+          "recent_total": 406.0,
+          "recent_monthly_avg": 135.3,
+          "same_window_last_year_total": 427.0,
+          "previous_window_total": 523.0,
+          "change_vs_last_year_pct": -4.9,
+          "change_vs_previous_window_pct": -22.4,
+          "missing_months": [],
+          "monthly": [
+            {
+              "month": "2024-11",
+              "units_used": 122.0,
+              "included_units": 210.0,
+              "usage_id": "U-00816"
+            },
+            {
+              "month": "2024-12",
+              "units_used": 88.0,
+              "included_units": 210.0,
+              "usage_id": "U-00820"
+            },
+            {
+              "month": "2025-01",
+              "units_used": 85.0,
+              "included_units": 210.0,
+              "usage_id": "U-00824"
+            },
+            {
+              "month": "2025-02",
+              "units_used": 91.0,
+              "included_units": 210.0,
+              "usage_id": "U-00828"
+            },
+            {
+              "month": "2025-03",
+              "units_used": 117.0,
+              "included_units": 210.0,
+              "usage_id": "U-00832"
+            },
+            {
+              "month": "2025-04",
+              "units_used": 110.0,
+              "included_units": 210.0,
+              "usage_id": "U-00836"
+            },
+            {
+              "month": "2025-05",
+              "units_used": 154.0,
+              "included_units": 210.0,
+              "usage_id": "U-00840"
+            },
+            {
+              "month": "2025-06",
+              "units_used": 177.0,
+              "included_units": 210.0,
+              "usage_id": "U-00844"
+            },
+            {
+              "month": "2025-07",
+              "units_used": 184.0,
+              "included_units": 210.0,
+              "usage_id": "U-00848"
+            },
+            {
+              "month": "2025-08",
+              "units_used": 152.0,
+              "included_units": 210.0,
+              "usage_id": "U-00852"
+            },
+            {
+              "month": "2025-09",
+              "units_used": 157.0,
+              "included_units": 210.0,
+              "usage_id": "U-00856"
+            },
+            {
+              "month": "2025-10",
+              "units_used": 118.0,
+              "included_units": 210.0,
+              "usage_id": "U-00860"
+            },
+            {
+              "month": "2025-11",
+              "units_used": 104.0,
+              "included_units": 210.0,
+              "usage_id": "U-00864"
+            },
+            {
+              "month": "2025-12",
+              "units_used": 73.0,
+              "included_units": 210.0,
+              "usage_id": "U-00868"
+            },
+            {
+              "month": "2026-01",
+              "units_used": 84.0,
+              "included_units": 210.0,
+              "usage_id": "U-00872"
+            },
+            {
+              "month": "2026-02",
+              "units_used": 88.0,
+              "included_units": 210.0,
+              "usage_id": "U-00876"
+            },
+            {
+              "month": "2026-03",
+              "units_used": 106.0,
+              "included_units": 210.0,
+              "usage_id": "U-00880"
+            },
+            {
+              "month": "2026-04",
+              "units_used": 101.0,
+              "included_units": 210.0,
+              "usage_id": "U-00884"
+            },
+            {
+              "month": "2026-05",
+              "units_used": 150.0,
+              "included_units": 210.0,
+              "usage_id": "U-00888"
+            },
+            {
+              "month": "2026-06",
+              "units_used": 189.0,
+              "included_units": 210.0,
+              "usage_id": "U-00892"
+            },
+            {
+              "month": "2026-07",
+              "units_used": 184.0,
+              "included_units": 210.0,
+              "usage_id": "U-00896"
+            },
+            {
+              "month": "2026-08",
+              "units_used": 158.0,
+              "included_units": 210.0,
+              "usage_id": "U-00900"
+            },
+            {
+              "month": "2026-09",
+              "units_used": 140.0,
+              "included_units": 210.0,
+              "usage_id": "U-00904"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 108.0,
+              "included_units": 210.0,
+              "usage_id": "U-00908"
+            }
+          ],
+          "trend": "stable",
+          "trend_basis": "vs same months last year",
+          "recent_utilisation_pct": 64.4,
+          "months_over_included_last_12": 0,
+          "months_over_included_list": [],
+          "estimated_overage_last_12_eur": 0,
+          "months_without_contract_volume": [],
+          "high_utilisation": false
+        },
+        {
+          "product_id": "STATS_ARCHIVE",
+          "usage_unit": "queries (thousands)",
+          "held_on_current_contract": true,
+          "first_month": "2024-11",
+          "last_month": "2026-10",
+          "months_of_data": 24,
+          "recent_window": "2026-08 to 2026-10",
+          "recent_total": 264.0,
+          "recent_monthly_avg": 88.0,
+          "same_window_last_year_total": 289.0,
+          "previous_window_total": 319.0,
+          "change_vs_last_year_pct": -8.7,
+          "change_vs_previous_window_pct": -17.2,
+          "missing_months": [],
+          "monthly": [
+            {
+              "month": "2024-11",
+              "units_used": 71.0,
+              "included_units": 140.0,
+              "usage_id": "U-00817"
+            },
+            {
+              "month": "2024-12",
+              "units_used": 65.0,
+              "included_units": 140.0,
+              "usage_id": "U-00821"
+            },
+            {
+              "month": "2025-01",
+              "units_used": 59.0,
+              "included_units": 140.0,
+              "usage_id": "U-00825"
+            },
+            {
+              "month": "2025-02",
+              "units_used": 61.0,
+              "included_units": 140.0,
+              "usage_id": "U-00829"
+            },
+            {
+              "month": "2025-03",
+              "units_used": 68.0,
+              "included_units": 140.0,
+              "usage_id": "U-00833"
+            },
+            {
+              "month": "2025-04",
+              "units_used": 77.0,
+              "included_units": 140.0,
+              "usage_id": "U-00837"
+            },
+            {
+              "month": "2025-05",
+              "units_used": 104.0,
+              "included_units": 140.0,
+              "usage_id": "U-00841"
+            },
+            {
+              "month": "2025-06",
+              "units_used": 114.0,
+              "included_units": 140.0,
+              "usage_id": "U-00845"
+            },
+            {
+              "month": "2025-07",
+              "units_used": 129.0,
+              "included_units": 140.0,
+              "usage_id": "U-00849"
+            },
+            {
+              "month": "2025-08",
+              "units_used": 117.0,
+              "included_units": 140.0,
+              "usage_id": "U-00853"
+            },
+            {
+              "month": "2025-09",
+              "units_used": 97.0,
+              "included_units": 140.0,
+              "usage_id": "U-00857"
+            },
+            {
+              "month": "2025-10",
+              "units_used": 75.0,
+              "included_units": 140.0,
+              "usage_id": "U-00861"
+            },
+            {
+              "month": "2025-11",
+              "units_used": 78.0,
+              "included_units": 140.0,
+              "usage_id": "U-00865"
+            },
+            {
+              "month": "2025-12",
+              "units_used": 57.0,
+              "included_units": 140.0,
+              "usage_id": "U-00869"
+            },
+            {
+              "month": "2026-01",
+              "units_used": 54.0,
+              "included_units": 140.0,
+              "usage_id": "U-00873"
+            },
+            {
+              "month": "2026-02",
+              "units_used": 57.0,
+              "included_units": 140.0,
+              "usage_id": "U-00877"
+            },
+            {
+              "month": "2026-03",
+              "units_used": 68.0,
+              "included_units": 140.0,
+              "usage_id": "U-00881"
+            },
+            {
+              "month": "2026-04",
+              "units_used": 73.0,
+              "included_units": 140.0,
+              "usage_id": "U-00885"
+            },
+            {
+              "month": "2026-05",
+              "units_used": 92.0,
+              "included_units": 140.0,
+              "usage_id": "U-00889"
+            },
+            {
+              "month": "2026-06",
+              "units_used": 119.0,
+              "included_units": 140.0,
+              "usage_id": "U-00893"
+            },
+            {
+              "month": "2026-07",
+              "units_used": 108.0,
+              "included_units": 140.0,
+              "usage_id": "U-00897"
+            },
+            {
+              "month": "2026-08",
+              "units_used": 101.0,
+              "included_units": 140.0,
+              "usage_id": "U-00901"
+            },
+            {
+              "month": "2026-09",
+              "units_used": 90.0,
+              "included_units": 140.0,
+              "usage_id": "U-00905"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 73.0,
+              "included_units": 140.0,
+              "usage_id": "U-00909"
+            }
+          ],
+          "trend": "stable",
+          "trend_basis": "vs same months last year",
+          "recent_utilisation_pct": 62.9,
+          "months_over_included_last_12": 0,
+          "months_over_included_list": [],
+          "estimated_overage_last_12_eur": 0,
+          "months_without_contract_volume": [],
+          "high_utilisation": false
+        },
+        {
+          "product_id": "STREAM",
+          "usage_unit": "streamed hours",
+          "held_on_current_contract": true,
+          "first_month": "2024-11",
+          "last_month": "2026-10",
+          "months_of_data": 24,
+          "recent_window": "2026-08 to 2026-10",
+          "recent_total": 855.0,
+          "recent_monthly_avg": 285.0,
+          "same_window_last_year_total": 864.0,
+          "previous_window_total": 1063.0,
+          "change_vs_last_year_pct": -1.0,
+          "change_vs_previous_window_pct": -19.6,
+          "missing_months": [],
+          "monthly": [
+            {
+              "month": "2024-11",
+              "units_used": 268.0,
+              "included_units": 420.0,
+              "usage_id": "U-00818"
+            },
+            {
+              "month": "2024-12",
+              "units_used": 192.0,
+              "included_units": 420.0,
+              "usage_id": "U-00822"
+            },
+            {
+              "month": "2025-01",
+              "units_used": 200.0,
+              "included_units": 420.0,
+              "usage_id": "U-00826"
+            },
+            {
+              "month": "2025-02",
+              "units_used": 208.0,
+              "included_units": 420.0,
+              "usage_id": "U-00830"
+            },
+            {
+              "month": "2025-03",
+              "units_used": 215.0,
+              "included_units": 420.0,
+              "usage_id": "U-00834"
+            },
+            {
+              "month": "2025-04",
+              "units_used": 256.0,
+              "included_units": 420.0,
+              "usage_id": "U-00838"
+            },
+            {
+              "month": "2025-05",
+              "units_used": 322.0,
+              "included_units": 420.0,
+              "usage_id": "U-00842"
+            },
+            {
+              "month": "2025-06",
+              "units_used": 357.0,
+              "included_units": 420.0,
+              "usage_id": "U-00846"
+            },
+            {
+              "month": "2025-07",
+              "units_used": 406.0,
+              "included_units": 420.0,
+              "usage_id": "U-00850"
+            },
+            {
+              "month": "2025-08",
+              "units_used": 334.0,
+              "included_units": 420.0,
+              "usage_id": "U-00854"
+            },
+            {
+              "month": "2025-09",
+              "units_used": 313.0,
+              "included_units": 420.0,
+              "usage_id": "U-00858"
+            },
+            {
+              "month": "2025-10",
+              "units_used": 217.0,
+              "included_units": 420.0,
+              "usage_id": "U-00862"
+            },
+            {
+              "month": "2025-11",
+              "units_used": 227.0,
+              "included_units": 420.0,
+              "usage_id": "U-00866"
+            },
+            {
+              "month": "2025-12",
+              "units_used": 148.0,
+              "included_units": 420.0,
+              "usage_id": "U-00870"
+            },
+            {
+              "month": "2026-01",
+              "units_used": 173.0,
+              "included_units": 420.0,
+              "usage_id": "U-00874"
+            },
+            {
+              "month": "2026-02",
+              "units_used": 198.0,
+              "included_units": 420.0,
+              "usage_id": "U-00878"
+            },
+            {
+              "month": "2026-03",
+              "units_used": 237.0,
+              "included_units": 420.0,
+              "usage_id": "U-00882"
+            },
+            {
+              "month": "2026-04",
+              "units_used": 214.0,
+              "included_units": 420.0,
+              "usage_id": "U-00886"
+            },
+            {
+              "month": "2026-05",
+              "units_used": 328.0,
+              "included_units": 420.0,
+              "usage_id": "U-00890"
+            },
+            {
+              "month": "2026-06",
+              "units_used": 390.0,
+              "included_units": 420.0,
+              "usage_id": "U-00894"
+            },
+            {
+              "month": "2026-07",
+              "units_used": 345.0,
+              "included_units": 420.0,
+              "usage_id": "U-00898"
+            },
+            {
+              "month": "2026-08",
+              "units_used": 339.0,
+              "included_units": 420.0,
+              "usage_id": "U-00902"
+            },
+            {
+              "month": "2026-09",
+              "units_used": 299.0,
+              "included_units": 420.0,
+              "usage_id": "U-00906"
+            },
+            {
+              "month": "2026-10",
+              "units_used": 217.0,
+              "included_units": 420.0,
+              "usage_id": "U-00910"
+            }
+          ],
+          "trend": "stable",
+          "trend_basis": "vs same months last year",
+          "recent_utilisation_pct": 67.9,
+          "months_over_included_last_12": 0,
+          "months_over_included_list": [],
+          "estimated_overage_last_12_eur": 0,
+          "months_without_contract_volume": [],
+          "high_utilisation": false
+        }
+      ],
+      "note": "Units differ by product; never add usage across products."
+    },
+    "source_ids": [
+      "line:L-00067",
+      "line:L-00068",
+      "line:L-00069",
+      "line:L-00070",
+      "usage:U-00851",
+      "usage:U-00852",
+      "usage:U-00853",
+      "usage:U-00854",
+      "usage:U-00855",
+      "usage:U-00856",
+      "usage:U-00857",
+      "usage:U-00858",
+      "usage:U-00859",
+      "usage:U-00860",
+      "usage:U-00861",
+      "usage:U-00862",
+      "usage:U-00887",
+      "usage:U-00888",
+      "usage:U-00889",
+      "usage:U-00890",
+      "usage:U-00891",
+      "usage:U-00892",
+      "usage:U-00893",
+      "usage:U-00894",
+      "usage:U-00895",
+      "usage:U-00896",
+      "usage:U-00897",
+      "usage:U-00898",
+      "usage:U-00899",
+      "usage:U-00900",
+      "usage:U-00901",
+      "usage:U-00902",
+      "usage:U-00903",
+      "usage:U-00904",
+      "usage:U-00905",
+      "usage:U-00906",
+      "usage:U-00907",
+      "usage:U-00908",
+      "usage:U-00909",
+      "usage:U-00910"
+    ]
+  },
+  {
+    "call_id": "support_summary#4",
+    "tool": "get_support_summary",
+    "inputs": {
+      "client_id": "C011",
+      "window_days": 180,
+      "as_of": "2026-11-01"
+    },
+    "output": {
+      "window_days": 180,
+      "window_start": "2026-05-05",
+      "window_end": "2026-11-01",
+      "tickets_in_window": 3,
+      "tickets_in_previous_window": 3,
+      "change_in_ticket_count_pct": 0.0,
+      "by_priority": {
+        "P2": 1,
+        "P3": 2
+      },
+      "by_category": {
+        "Data accuracy": 2,
+        "Latency": 1
+      },
+      "by_category_previous_window": {
+        "Feature request": 2,
+        "Access": 1
+      },
+      "p1_p2_in_window": 1,
+      "p1_p2_in_previous_window": 0,
+      "avg_csat_in_window": null,
+      "csat_responses_in_window": 0,
+      "avg_csat_previous_window": 4.5,
+      "csat_responses_previous_window": 2,
+      "open_tickets": [],
+      "notable_tickets": [
+        {
+          "ticket_id": "T-0262",
+          "product_id": "STREAM",
+          "priority": "P2",
+          "category": "Data accuracy",
+          "subject": "Score correction not propagated",
+          "opened_date": "2026-09-04",
+          "status": "closed",
+          "csat_score": null
+        }
+      ],
+      "total_tickets_all_time": 10,
+      "csat_note": "No CSAT responses in the window."
+    },
+    "source_ids": [
+      "ticket:T-0173",
+      "ticket:T-0189",
+      "ticket:T-0204",
+      "ticket:T-0254",
+      "ticket:T-0262",
+      "ticket:T-0263"
+    ]
+  },
+  {
+    "call_id": "opportunities#5",
+    "tool": "get_opportunities",
+    "inputs": {
+      "client_id": "C011"
+    },
+    "output": {
+      "open": [
+        {
+          "opp_id": "O-0010",
+          "opp_type": "renewal",
+          "product_id": null,
+          "stage": "Proposal",
+          "amount_eur": 172500,
+          "created_date": "2026-09-01",
+          "expected_close_date": "2027-01-15",
+          "owner": "Maya Lindgren",
+          "next_step": "Proposal includes added women's competition coverage",
+          "overdue": false
+        }
+      ],
+      "closed_last_365_days": [],
+      "closed_earlier": [],
+      "open_pipeline_eur": 172500,
+      "open_non_renewal_pipeline_eur": 0
+    },
+    "source_ids": [
+      "opp:O-0010"
+    ]
+  },
+  {
+    "call_id": "meeting_notes#6",
+    "tool": "get_meeting_notes",
+    "inputs": {
+      "client_id": "C011"
+    },
+    "output": {
+      "notes": [
+        {
+          "note_id": "N-012",
+          "meeting_date": "2026-08-05",
+          "author": "Maya Lindgren",
+          "title": "Season review",
+          "days_ago": 88,
+          "stale": false,
+          "text": "# Season review: Oakhurst Cricket Board\n\nDate: 2026-08-05\nAuthor: Maya Lindgren\n\nAttendees: Oakhurst digital director, Maya Lindgren.\n\n- Record summer season for streaming and fan dashboards.\n- Keen to add the new women's competition to the renewal scope.\n\nActions: Maya to include women's competition in renewal proposal.\n"
+        }
+      ],
+      "note_count": 1,
+      "stale_after_days": 180,
+      "most_recent_note_days_ago": 88
+    },
+    "source_ids": [
+      "note:N-012"
+    ]
+  },
+  {
+    "call_id": "whitespace#7",
+    "tool": "get_whitespace",
+    "inputs": {
+      "client_id": "C011"
+    },
+    "output": {
+      "segment": "League/Federation",
+      "held_products": [
+        "FAN_INSIGHTS",
+        "INTEGRITY",
+        "STATS_ARCHIVE",
+        "STREAM"
+      ],
+      "candidates": [
+        {
+          "product_id": "WIDGETS",
+          "product_name": "Match Visualisation Widgets",
+          "list_price_from_eur": 30000,
+          "fit": "weak",
+          "fit_score": -1.0,
+          "peer_adoption": "0 of 5 League/Federation peers hold it",
+          "peer_holders": 0,
+          "peer_count": 5,
+          "peer_adoption_pct": 0.0,
+          "typical_for_segment": false,
+          "related_to_held_products": [
+            "FAN_INSIGHTS",
+            "STATS_ARCHIVE",
+            "STREAM"
+          ],
+          "prerequisites": [],
+          "missing_prerequisites": [],
+          "crm_opportunities": [],
+          "tickets_about_product": [],
+          "note_mentions": []
+        },
+        {
+          "product_id": "ODDS_PRE",
+          "product_name": "Pre-match Odds Feed",
+          "list_price_from_eur": 45000,
+          "fit": "weak",
+          "fit_score": -2.0,
+          "peer_adoption": "0 of 5 League/Federation peers hold it",
+          "peer_holders": 0,
+          "peer_count": 5,
+          "peer_adoption_pct": 0.0,
+          "typical_for_segment": false,
+          "related_to_held_products": [
+            "INTEGRITY"
+          ],
+          "prerequisites": [],
+          "missing_prerequisites": [],
+          "crm_opportunities": [],
+          "tickets_about_product": [],
+          "note_mentions": []
+        },
+        {
+          "product_id": "LIVE_DATA",
+          "product_name": "Live Match Data Feed",
+          "list_price_from_eur": 60000,
+          "fit": "weak",
+          "fit_score": -3.0,
+          "peer_adoption": "0 of 5 League/Federation peers hold it",
+          "peer_holders": 0,
+          "peer_count": 5,
+          "peer_adoption_pct": 0.0,
+          "typical_for_segment": false,
+          "related_to_held_products": [],
+          "prerequisites": [],
+          "missing_prerequisites": [],
+          "crm_opportunities": [],
+          "tickets_about_product": [],
+          "note_mentions": []
+        },
+        {
+          "product_id": "ODDS_LIVE",
+          "product_name": "In-play Odds Feed",
+          "list_price_from_eur": 75000,
+          "fit": "weak",
+          "fit_score": -4.0,
+          "peer_adoption": "0 of 5 League/Federation peers hold it",
+          "peer_holders": 0,
+          "peer_count": 5,
+          "peer_adoption_pct": 0.0,
+          "typical_for_segment": false,
+          "related_to_held_products": [
+            "STREAM"
+          ],
+          "prerequisites": [
+            "LIVE_DATA"
+          ],
+          "missing_prerequisites": [
+            "LIVE_DATA"
+          ],
+          "crm_opportunities": [],
+          "tickets_about_product": [],
+          "note_mentions": []
+        }
+      ],
+      "scoring_note": "Fit score is a transparent heuristic (weights in config); signals matter more than the score."
+    },
+    "source_ids": [
+      "client:C011",
+      "product:LIVE_DATA",
+      "product:ODDS_LIVE",
+      "product:ODDS_PRE",
+      "product:WIDGETS"
+    ]
+  },
+  {
+    "call_id": "note_conflicts#8",
+    "tool": "check_note_conflicts",
+    "inputs": {
+      "client_id": "C011"
+    },
+    "output": {
+      "conflicts": [],
+      "consistent": [
+        {
+          "note_id": "N-012",
+          "meeting_date": "2026-08-05",
+          "product_id": "STREAM",
+          "note_says": "up",
+          "quote": "Record summer season for streaming and fan dashboards.",
+          "data_trend": "stable",
+          "trend_basis": "vs same months last year",
+          "change_vs_last_year_pct": -1.0,
+          "change_vs_previous_window_pct": -19.6,
+          "recent_window": "2026-08 to 2026-10"
+        },
+        {
+          "note_id": "N-012",
+          "meeting_date": "2026-08-05",
+          "product_id": "FAN_INSIGHTS",
+          "note_says": "up",
+          "quote": "Record summer season for streaming and fan dashboards.",
+          "data_trend": "stable",
+          "trend_basis": "vs same months last year",
+          "change_vs_last_year_pct": 2.1,
+          "change_vs_previous_window_pct": -2.0,
+          "recent_window": "2026-08 to 2026-10"
+        }
+      ],
+      "method": "keyword match of product terms + direction words in note sentences, compared with the usage trend label"
+    },
+    "source_ids": [
+      "note:N-012"
+    ]
+  },
+  {
+    "call_id": "risk#9",
+    "tool": "assess_risk",
+    "inputs": {
+      "client_id": "C011"
+    },
+    "output": {
+      "risk_score": 1,
+      "risk_level": "low",
+      "signals": [
+        {
+          "signal": "renewal_due",
+          "points": 1,
+          "evidence": "contract ends in 91 days"
+        }
+      ],
+      "rule": "high if score >= 6, medium if >= 3, else low; points per signal shown"
+    },
+    "source_ids": []
+  },
+  {
+    "call_id": "data_quality#10",
+    "tool": "check_data_quality",
+    "inputs": {
+      "client_id": "C011"
+    },
+    "output": {
+      "issues": [],
+      "issue_count": 0,
+      "confidence": "high",
+      "confidence_rule": "low if any high-severity issue or 4+ medium; medium if any medium; else high"
+    },
+    "source_ids": []
+  }
+]
