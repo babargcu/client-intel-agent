@@ -18,7 +18,7 @@ python -m cia brief C009 upsell
 python -m cia batch data/starter_pack/sample_requests.json
 python -m cia portfolio                         # all 25 clients ranked by risk and growth
 python -m cia serve                             # web UI: http://127.0.0.1:8000
-python -m pytest -q                             # 518 tests, offline, ~8 min
+python -m pytest -q                             # 519 tests, offline, ~8 min
 python eval/run_eval.py [--live] [--judge]      # evaluation / regression run -> eval/results.md
 ```
 
@@ -140,7 +140,7 @@ C005, C007) × the 4 triggers. Offline mode. Every run is checked **independentl
 - Not yet measured: the full live evaluation and LLM-as-judge scores (`--live --judge`); the free Groq
   tier's per-minute limit makes a 29-run live eval slow. The two `live` tests skip without a key.
 
-**Tests (518, offline, `python -m pytest -q`).** Organised around the brief's requirements:
+**Tests (519, offline, `python -m pytest -q`).** Organised around the brief's requirements:
 
 | Requirement | Tests |
 |---|---|
